@@ -305,7 +305,6 @@
             <li><a href="#section3">Section III</a></li>
             <li><a href="#section4">Section IV</a></li>
             <li><a href="#section5">Section V</a></li>
-            <li><a href="#section6">Section VI</a></li>
         </ul>
     </aside>
 
@@ -426,7 +425,7 @@
         </section>
         
         <section id="section2" style="margin-top: 40px;">
-            <h2>Section II : Fonctionnement de base des systèmes d’IA : données, algorithmes, types d’apprentissage automatique</h2>
+            <h2>Section II : Fonctionnement de base des systèmes d’IA : données, algorithmes, types d’apprentissage</h2>
             <p><div class="cours-ia-container" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2c3e50; line-height: 1.8; max-width: 950px; margin: auto; padding: 20px;">
 
     <div style="margin-bottom: 30px;">
@@ -600,283 +599,358 @@
 </div></p>
         </section>
 
-        <section id="section4" style="margin-top: 40px;">
-            <h2>Section IV : Éthique et IA : biais, responsabilité, transparence, impact sur la société et le monde du travail</h2>
-            <p><div class="cours-ia-container" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2c3e50; line-height: 1.8; max-width: 950px; margin: auto; padding: 20px;">
-
-    <!-- INTRODUCTION -->
-    <div style="margin-bottom: 30px;">
-        <h4 style="color: #34495e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-size: 1.1em; font-weight: bold;">Introduction</h4>
-        <p>L'intelligence artificielle (IA) occupe une place centrale dans nos sociétés modernes. Elle influence nos choix de consommation, nos loisirs, nos soins de santé et même des décisions administratives ou judiciaires. Cette présence soulève une question majeure : comment l'utiliser de manière éthique ?</p>
-        <ul>
-            <li style="margin-bottom: 5px;">L'IA n'est pas neutre : elle dépend des données, des algorithmes et des concepteurs.</li>
-            <li style="margin-bottom: 5px;">Mal encadrée, elle peut amplifier les discriminations.</li>
-            <li style="margin-bottom: 5px;">Bien utilisée, elle devient un outil de progrès et de justice.</li>
-        </ul>
-    </div>
-
-    <!-- RISQUES UE -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les risques de l'IA selon l'Union Européenne</h3>
-
-    <p>L'UE a classé les systèmes d'IA en quatre niveaux de risque :</p>
-
-    <div style="margin-bottom: 20px;">
-        <p><strong>Risque inacceptable :</strong> ce sont les IA considérées comme un réel danger car elles vont à l'encontre des droits fondamentaux des personnes.</p>
-        <ul style="margin-top: -10px;">
-            <li>Exemple : manipulation du comportement, notation sociale par un État (comme le crédit social en Chine).</li>
-            <li>Ces systèmes sont interdits en Europe.</li>
-        </ul>
-
-        <p><strong>Risque élevé :</strong> il concerne les IA utilisées dans des domaines sensibles comme l'éducation, la sécurité, la santé, la justice ou la démocratie. Elles sont autorisées uniquement si elles respectent des règles strictes et subissent des contrôles.</p>
-        <ul style="margin-top: -10px;">
-            <li>Exemples : tri automatique de CV, évaluation de risque de crédit, chirurgie assistée par robot.</li>
-        </ul>
-
-        <p><strong>Risque limité :</strong> ici, l'obligation principale est la transparence. L'utilisateur doit être informé qu'il interagit avec une IA.</p>
-        <ul style="margin-top: -10px;">
-            <li>Exemple : les chatbots qui répondent automatiquement en ligne.</li>
-        </ul>
-
-        <p><strong>Risque minime :</strong> ces IA ne posent pas de problème majeur et n'exigent pas de réglementation particulière.</p>
-        <ul style="margin-top: -10px;">
-            <li>Exemples : filtres anti-spam, jeux vidéo.</li>
-        </ul>
-    </div>
-
-    <!-- LES BIAIS -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les biais en intelligence artificielle</h3>
-
-    <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 20px;">
-        <strong>Idée principale :</strong> Les IA ne sont pas parfaites, elles héritent de nos erreurs.
-    </div>
-
-    <ul style="margin-bottom: 20px;">
-        <li style="margin-bottom: 10px;">On présente souvent l'IA comme un outil "magique" capable de résoudre des problèmes complexes instantanément.</li>
-        <li style="margin-bottom: 10px;">En réalité, elle reste un produit humain, et donc imparfait.</li>
-        <li style="margin-bottom: 10px;">Les biais apparaissent principalement lors de l'entraînement :
-            <ul style="margin-top: 5px;">
-                <li>Si les données sont incomplètes ou non représentatives, l'IA généralise mal.</li>
-                <li>Exemple : une IA entraînée uniquement sur des images de voitures et motos sera incapable de reconnaître correctement un vélo ou un quad.</li>
-                <li>Conséquence : ces biais peuvent avoir un impact éthique majeur (discriminations en santé, justice, sécurité, emploi…).</li>
-            </ul>
-        </li>
-    </ul>
-
-    <p><strong>Types de biais :</strong></p>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
-        <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #2980b9;">
-            <ul style="margin: 0; padding-left: 20px;">
-                <li><strong>Biais de données :</strong> base d'apprentissage inégale.</li>
-                <li><strong>Biais de conception :</strong> préjugés intégrés par les concepteurs.</li>
-                <li><strong>Biais de confirmation :</strong> les algorithmes renforcent nos préférences.</li>
-            </ul>
-        </div>
-        <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #27ae60;">
-            <ul style="margin: 0; padding-left: 20px;">
-                <li><strong>Biais d'échantillonnage :</strong> données trop restreintes à un groupe.</li>
-                <li><strong>Biais d'automatisation :</strong> confiance excessive dans la machine.</li>
-                <li><strong>Biais temporel :</strong> IA limitée par la date de ses données.</li>
-            </ul>
-        </div>
-    </div>
-
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Comment limiter les biais IA ?</h3>
-    
-    <p><strong>Améliorer les données :</strong> Recueillir des ensembles diversifiés et inclusifs ; s'assurer que toutes les catégories (genre, origine, contexte social…) soient représentées.</p>
-    <p><strong>Maintenir une supervision humaine :</strong> Ne pas accorder une confiance aveugle ; toujours prévoir une validation par des experts humains dans les domaines sensibles.</p>
-    <p><strong>Adopter un cadre éthique et juridique :</strong> Mise en place de lois internationales ; promouvoir des bonnes pratiques de transparence.</p>
-
-    <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
-        <strong>Conclusion :</strong> les biais ne sont pas inévitables si l'on combine qualité des données, contrôle humain et régulation éthique.
-    </div>
-
-    <!-- RESPONSABILITÉ -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">La Responsabilité face à l'IA</h3>
-
-    <p><strong>Les enjeux :</strong> L'IA peut causer des dommages non intentionnels. Qui doit répondre ? Le développeur ? L'entreprise ? L'utilisateur ? Ou une responsabilité partagée ?</p>
-    <p><strong>Défis :</strong> Complexité des systèmes (difficile d'identifier la "cause") et risque de dilution de la responsabilité.</p>
-    <p><strong>Pistes de solution :</strong> Cadres juridiques clairs (AI Act), assurances obligatoires, responsabilité graduée et comités d'éthique.</p>
-
-    <!-- TRANSPARENCE -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">La Transparence de l’IA</h3>
-
-    <p><strong>Problème de la "boîte noire" :</strong> Les modèles (Deep Learning) fonctionnent avec des millions de paramètres, rendant leurs décisions difficiles à expliquer (ex: IA médicale).</p>
-    <p><strong>Importance :</strong> Sans transparence, pas de confiance. Les citoyens doivent pouvoir auditer les systèmes pour réduire les risques de manipulation.</p>
-    <p><strong>Solutions :</strong> IA explicable (XAI), documentation des datasets, rapports d'impact et labels de confiance.</p>
-
-    <!-- IMPACT SOCIÉTÉ -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Impact de l'IA sur la société</h3>
-
-    <p><strong>Points positifs :</strong> Santé (diagnostic précoce), Environnement (climat), Accessibilité (handicap) et accélération de l'Innovation scientifique.</p>
-    <p><strong>Points négatifs / risques :</strong> Inégalités (fracture numérique), Surveillance (reconnaissance faciale), Manipulation (désinformation) et perte de lien social.</p>
-    <p><strong>Enjeux :</strong> Garantir que l'IA serve l'intérêt général via une gouvernance mondiale (ONU, UNESCO, UE).</p>
-
-    <!-- IMPACT TRAVAIL -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Impact de l'IA sur le monde du travail</h3>
-
-    <p><strong>Transformations :</strong> Automatisation des tâches répétitives, Augmentation de l'humain (assistance) et création de Nouveaux métiers (Data Scientist, Éthicien).</p>
-    <p><strong>Risques :</strong> Destruction d'emplois menacés (chauffeurs, traducteurs), Polarisation du marché et Précarisation via les plateformes numériques.</p>
-    <p><strong>Enjeux pour l'avenir :</strong> Formation continue, politiques sociales (revenu universel ?) et dialogue social avec les employés.</p>
-
-</div></p>
-        </section>
-
-        <section id="section5" style="margin-top: 40px;">
-            <h2>Section V : L’ingénierie des requêtes (Prompt Engineering) : stratégies pour formuler des requêtes adaptées aux outils d’IA</h2>
-            <p><div class="cours-ia-container" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2c3e50; line-height: 1.8; max-width: 950px; margin: auto; padding: 20px;">
-
-    <!-- INTRODUCTION -->
-    <div style="margin-bottom: 30px;">
-        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Introduction</h3>
-        <p><strong>Pourquoi apprendre à parler à une IA ?</strong>
-        <ul>
-            <li>L'IA répond exactement à ce qu'on lui demande.</li>
-            <li>Formuler un bon prompt = penser et s'exprimer avec précision.</li>
-            <li>L'ingénierie des requêtes permet de maximiser la pertinence et la qualité des réponses.</li>
-        </ul></p>
-
-        <p><strong>Exemple concret :</strong></p>
-        <ul>
-            <li><span style="color: #c0392b;">❌ "Talk about Shakespeare."</span></li>
-            <li><span style="color: #27ae60;">✅ "Explain in about 200 words the main events of Shakespeare's life and how his experiences influenced his writing."</span></li>
-        </ul>
-    </div>
-
-    <!-- DEFINITION INGENIERIE -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Qu'est-ce que l'ingénierie des requêtes ?</h3>
-
-    <p><strong>Définition :</strong><br>
-    L'art de concevoir des instructions claires et efficaces pour guider un modèle d'IA.</p>
-
-    <p><strong>Objectifs :</strong>
-    <ul>
-        <li>Guider le modèle vers une réponse utile.</li>
-        <li>Réduire l'ambigüité.</li>
-        <li>Structurer la réflexion.</li>
-    </ul></p>
-
-    <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
-        <strong>Exemple :</strong><br>
-        "Describe in 200 words how artificial intelligence can be used to improve healthcare systems."
-    </div>
-
-    <!-- QU'EST-CE QU'UN PROMPT -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Qu'est-ce qu'un "prompt" ?</h3>
-
-    <p><strong>Définition</strong><br>
-    Un prompt est l'instruction ou la question que l'on donne à un modèle d'IA pour générer une réponse.</p>
-    <ul>
-        <li>Plus le prompt est clair et précis, meilleure sera la réponse.</li>
-        <li>C'est la clé de l'efficacité de l'interaction avec l'IA.</li>
-    </ul><br>
-
-    <p><strong>Formes de base</strong>
-    <ul>
-        <li style="margin-bottom: 10px;"><strong>Question simple :</strong> demande directe de réponse. Exemple : "What is the main theme of this poem?"</li>
-        <li style="margin-bottom: 10px;"><strong>Instruction :</strong> consigne spécifique sur un texte. Exemple : "Rewrite this paragraph in formal English."</li>
-        <li style="margin-bottom: 10px;"><strong>Texte à compléter / transformer :</strong> l'IA continue ou modifie le texte fourni. Exemple : "Complete the following story with a twist ending."</li>
-        <li style="margin-bottom: 10px;"><strong>Exemple guidé :</strong> fournir un ou plusieurs exemples avant la réponse. Exemple : "Here are two examples of comparisons. Now identify one in this text."</li>
-    </ul></p>
-
-    <!-- TYPES DE PROMPTS -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les principaux types de prompts</h3>
-
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-        <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #2980b9;">
-            <strong>Zero-shot :</strong> Aucune indication ou exemple. Exemple : "Summarize this text."
-        </div>
-        <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #27ae60;">
-            <strong>Few-shot :</strong> Fournir des exemples-guides. Exemple : "Example: 'metaphor' → 'comparison without like/as'. Now find one in this text."
-        </div>
-        <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #e67e22;">
-            <strong>Role prompting :</strong> Donner un rôle à l'IA. Exemple : "You are a teacher correcting an essay."
-        </div>
-        <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #9b59b6;">
-            <strong>Chain-of-thought :</strong> Demander un raisonnement étape par étape. Exemple : "Explain step by step how the narrator's attitude evolves."
-        </div>
-    </div>
-    <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #9b59b6;">
-    <strong>Iterative prompting :</strong> Ajuster la requête après une première réponse. Exemple : "Rewrite the previous answer using simpler words."
-    </div><br>
-                
-    <p><strong>Applications pratiques</strong>
-    <ul>
-        <li><strong>Résumé :</strong> "Summarize this article in 5 lines." → Objectif : Synthèse d'information</li>
-        <li><strong>Analyse de texte :</strong> "Identify the tone and mood of the narrator." → Objectif : Lecture analytique</li>
-        <li><strong>Traduction :</strong> "Translate this sentence keeping the original style." → Objectif : Sens et reformulation</li>
-        <li><strong>Réécriture :</strong> "Rewrite this paragraph in simpler English." → Objectif : Clarté et reformulation</li>
-        <li><strong>Production écrite :</strong> "Write an introduction for an essay on identity." → Objectif : Expression structurée</li>
-    </ul></p>
-
-    <!-- CAS D'UTILISATION -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Cas d'utilisation et exemples d'ingénierie des requêtes</h3>
-
-    <p><strong>Génération de texte</strong>
-    <ul>
-        <li><strong>Expression écrite :</strong> Préciser genre, ton, style et intrigue pour guider l'IA. Exemple : "Écris une nouvelle sur une jeune femme qui découvre un portail magique."</li>
-        <li><strong>Synthèse :</strong> Fournir du texte et demander un résumé concis des informations clés. Exemple : "Résume les principaux points de cet article sur le changement climatique."</li>
-        <li><strong>Traduction :</strong> Indiquer langue source et cible pour traduire correctement. Exemple : "Traduis le texte suivant du français vers l'anglais : 'Le renard brun vif saute par-dessus le chien paresseux'."</li>
-        <li><strong>Dialogue :</strong> Simuler une conversation pour obtenir une réponse contextuelle. Exemple : "Tu es un chatbot qui aide les utilisateurs. Réponds : 'Mon ordinateur ne s'allume pas'."</li>
-    </ul></p>
-
-    <p><strong>Systèmes de questions-réponses</strong>
-    <ul>
-        <li><strong>Questions ouvertes :</strong> Encourager une réponse complète et informative. Exemple : "Explique le concept de l'informatique quantique et son impact."</li>
-        <li><strong>Questions spécifiques :</strong> Cibler une information précise à partir d'un contexte ou de la base de connaissances. Exemple : "Quelle est la capitale de la France ?"</li>
-        <li><strong>QCM :</strong> Fournir des options pour choisir la réponse la plus appropriée. Exemple : "Qui a écrit Harry Potter ? A) Tolkien B) Rowling C) King"</li>
-        <li><strong>Questions hypothétiques :</strong> Explorer des situations imaginaires pour raisonner ou spéculer. Exemple : "Que se passerait-il si les humains pouvaient voyager à la vitesse de la lumière ?"</li>
-        <li><strong>Questions d'opinion :</strong> Demander un point de vue et le raisonnement de l'IA. Exemple : "L'IA surpassera-t-elle l'intelligence humaine ? Pourquoi ?"</li>
-    </ul></p>
-
-    <p><strong>Génération et manipulation de code</strong>
-    <ul>
-        <li><strong>Complétion :</strong> Fournir un code partiel et demander de le compléter. Exemple : "Écris une fonction Python pour calculer la factorielle d'un nombre."</li>
-        <li><strong>Traduction :</strong> Indiquer le langage source et cible. Exemple : "Traduis ce code Python en JavaScript : def greet(name): print('Hello,', name)"</li>
-        <li><strong>Optimisation :</strong> Analyser le code existant pour améliorer efficacité, lisibilité ou performance. Exemple : "Optimise ce code Python pour réduire son temps d'exécution."</li>
-        <li><strong>Débogage :</strong> Identifier les erreurs et proposer des solutions. Exemple : "Débogue ce code Java et explique l'exception NullPointerException."</li>
-    </ul></p>
-
-    <p><strong>Génération et édition d'images</strong>
-    <ul>
-        <li><strong>Images photoréalistes :</strong> Décrire en détail objets, paysage, lumière et style. Exemple : "Coucher de soleil sur l'océan avec palmiers."</li>
-        <li><strong>Images artistiques :</strong> Préciser style artistique, technique ou émotion. Exemple : "Rue animée sous la pluie, style impressionniste."</li>
-        <li><strong>Images abstraites :</strong> Décrire formes, couleurs et concepts pour interprétation libre. Exemple : "Image abstraite illustrant l'espoir, couleurs vives."</li>
-        <li><strong>Édition :</strong> Fournir image existante et indiquer modifications souhaitées. Exemple : "Remplace l'arrière-plan par un ciel étoilé et ajoute la lune."</li>
-    </ul></p>
-
-    <!-- COMPOSANTES -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les composantes d'un bon prompt</h3>
-
-    <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 30px;">
-        <ul style="margin: 0; padding-left: 20px;">
-            <li><strong>Rôle :</strong> Indiquer le rôle attendu de l'IA. Exemple : "You are a writing assistant."</li>
-            <li><strong>Contexte :</strong> Situer la tâche. Exemple : "For a student preparing an English exam."</li>
-            <li><strong>Tâche :</strong> Dire ce qu'il faut faire. Exemple : "Summarize the following passage."</li>
-            <li><strong>Format :</strong> Spécifier la forme du résultat. Exemple : "Write one paragraph of about 100 words."</li>
-            <li><strong>Style ou contrainte :</strong> Donner des indications stylistiques. Exemple : "Use academic English."</li>
-            <li><strong>Exemple :</strong> Ajouter un exemple de sortie dans un prompt est facultatif, mais cela aide à clarifier le format et le style de réponse attendu, renforçant ainsi la précision des résultats.</li>
-        </ul>
-    </div>
-
-    <!-- AVANTAGES -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Avantages de l'ingénierie des requêtes</h3>
-
-    <p>Une ingénierie des requêtes efficace offre de nombreux avantages, et améliore les capacités et la facilité d'utilisation des modèles d'IA :</p>
-
-    <p><strong>Amélioration des performances du modèle :</strong><br>
-    Des requêtes bien conçues génèrent des résultats plus précis, pertinents et informatifs issus de modèles d'IA, car elles fournissent des instructions et un contexte clairs.</p>
-
-    <p><strong>Réduction des réponses biaisées et potentiellement néfastes :</strong><br>
-    En contrôlant soigneusement les entrées et en guidant l'attention de l'IA, l'ingénierie des requêtes permet d'atténuer les biais et de réduire le risque de générer des contenus inappropriés ou choquants.</p>
-
-    <p><strong>Contrôle et prévisibilité accrues :</strong><br>
-    L'ingénierie des requêtes vous permet d'influencer le comportement de l'IA et de garantir des réponses cohérentes et prévisibles, correspondant aux résultats souhaités.</p>
-
-    <p><strong>Expérience utilisateur améliorée :</strong><br>
-    Des requêtes claires et concises permettent aux utilisateurs d'interagir plus facilement et efficacement avec les modèles d'IA, ce qui se traduit par des expériences plus intuitives et satisfaisantes.</p>
-
-</div></p>
-        </section>
+		<section id="section4" style="margin-top: 40px;">
+		    <h2>Section IV : L’ingénierie des requêtes (Prompt Engineering) : écrire de bons prompts et conduire la conversation avec un chatbot dans un travail de recherche</h2>
+		    <p>
+		    <div class="cours-ia-container" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2c3e50; line-height: 1.8; max-width: 950px; margin: auto; padding: 20px;">
+		
+		        <!-- INTRODUCTION -->
+		        <div style="margin-bottom: 30px;">
+		            <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Objectifs de la séance</h3>
+		            <ul>
+		                <li>Comprendre ce qu’est un prompt et ce que fait (ou ne fait pas) un chatbot.</li>
+		                <li>Structurer un prompt précis grâce à une grille à cinq composantes.</li>
+		                <li>Conduire une conversation en six temps, du sujet flou au résultat vérifié.</li>
+		                <li>Pratiquer ces méthodes sur des demandes typiques d’un travail de master.</li>
+		            </ul>
+		        </div>
+		
+		        <!-- PLAN -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Plan de la séance</h3>
+		        <ol>
+		            <li><strong>Fondamentaux :</strong> prompt, types de prompts et limites d’un chatbot.</li>
+		            <li><strong>Niveau 1 – Le prompt :</strong> la grille à cinq composantes, du prompt vague au prompt structuré.</li>
+		            <li><strong>Niveau 2 – La conversation :</strong> une démarche en six temps : cadrer, explorer, planifier, produire, affiner et vérifier.</li>
+		            <li><strong>Pratique :</strong> cas du mémoire, bonnes pratiques et atelier.</li>
+		        </ol>
+		
+		        <!-- POURQUOI APPRENDRE -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Pourquoi apprendre à parler à une IA ?</h3>
+		        <ul>
+		            <li>L’IA répond à partir des instructions et des informations qu’on lui fournit.</li>
+		            <li>Formuler un bon prompt revient à penser et à s’exprimer avec précision.</li>
+		            <li>L’ingénierie des requêtes permet d’améliorer la pertinence et la qualité des réponses.</li>
+		        </ul>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #c0392b;">
+		                <strong style="color: #c0392b;">❌ Prompt vague</strong><br>
+		                « Parle de l’intelligence artificielle. »
+		                <p>Réponse générale, sans angle, longueur ni niveau de détail définis.</p>
+		            </div>
+		            <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #27ae60;">
+		                <strong style="color: #27ae60;">✅ Prompt précis</strong><br>
+		                « Explique en 100 mots la différence entre apprentissage supervisé et non supervisé, avec un exemple. »
+		                <p>Réponse ciblée : objet, longueur et angle sont définis.</p>
+		            </div>
+		        </div>
+		
+		        <!-- DEFINITION -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Qu’est-ce que l’ingénierie des requêtes ?</h3>
+		        <p><strong>Définition :</strong><br>
+		        L’ingénierie des requêtes est l’art de concevoir des instructions claires et efficaces pour guider un modèle d’IA.</p>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Guider</strong><br>Le modèle vers une réponse utile.</div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Réduire</strong><br>L’ambiguïté de la demande.</div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Structurer</strong><br>Sa propre réflexion et le travail demandé.</div>
+		        </div>
+		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+		            <strong>Exemple :</strong><br>
+		            « Décris en 200 mots comment l’IA peut améliorer le diagnostic médical. »
+		        </div>
+		
+		        <!-- LIMITES CHATBOT -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Ce qu’un chatbot fait, et ne fait pas</h3>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>Il prédit</strong><p>Il génère le texte le plus probable ; il ne « comprend » pas comme un être humain.</p>
+		            </div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>Il peut se tromper</strong><p>Des faits, des dates ou des références bibliographiques peuvent être inventés : ce sont les hallucinations.</p>
+		            </div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>Il dépend du prompt</strong><p>Plus vous fournissez de contexte et d’extraits pertinents, plus la réponse peut être adaptée.</p>
+		            </div>
+		        </div>
+		        <div style="background: #203f63; color: white; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+		            <strong>Règle de base :</strong> toute information, date ou référence doit être vérifiée dans une source fiable.
+		        </div>
+		
+		        <!-- DEFINITION PROMPT -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Qu’est-ce qu’un « prompt » ?</h3>
+		        <p><strong>Définition :</strong> un prompt est l’instruction ou la question donnée à un modèle d’IA pour générer une réponse. Plus il est clair et précis, meilleure est la réponse.</p>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>Question simple</strong><p>Demande directe.</p><em>« Qu’est-ce qu’un réseau de neurones ? »</em>
+		            </div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>Instruction</strong><p>Consigne spécifique sur un texte.</p><em>« Reformule ce paragraphe dans un registre académique. »</em>
+		            </div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>Texte à compléter ou à transformer</strong><p>L’IA continue ou modifie le texte fourni.</p><em>« Complète cette explication du cloud par un exemple concret. »</em>
+		            </div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>Exemple guidé</strong><p>Un ou plusieurs exemples sont fournis avant la réponse.</p><em>« Voici deux définitions courtes (IA, données). Définis de même le deep learning. »</em>
+		            </div>
+		        </div>
+		
+		        <!-- TYPES DE PROMPTS -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les principaux types de prompts</h3>
+		        <div style="overflow-x: auto; margin-bottom: 20px;">
+		            <table style="width: 100%; border-collapse: collapse;">
+		                <thead><tr style="background: #203f63; color: white;">
+		                    <th style="padding: 10px; text-align: left;">Type</th><th style="padding: 10px; text-align: left;">Principe</th><th style="padding: 10px; text-align: left;">Exemple</th>
+		                </tr></thead>
+		                <tbody>
+		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Zero-shot</strong></td><td style="padding: 10px;">Aucune indication ni exemple.</td><td style="padding: 10px;">« Résume ce texte sur l’IA. »</td></tr>
+		                    <tr><td style="padding: 10px;"><strong>Few-shot</strong></td><td style="padding: 10px;">Fournir un exemple de ce qu’on attend.</td><td style="padding: 10px;">« “Python → langage”, “Chrome → navigateur”. Classe maintenant “TensorFlow”. »</td></tr>
+		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Role prompting</strong></td><td style="padding: 10px;">Donner un rôle à l’IA.</td><td style="padding: 10px;">« Tu es ingénieur en IA : explique ce qu’est un modèle de langage à un débutant. »</td></tr>
+		                    <tr><td style="padding: 10px;"><strong>Chain-of-thought</strong></td><td style="padding: 10px;">Demander une explication structurée, étape par étape.</td><td style="padding: 10px;">« Explique les principales étapes par lesquelles un chatbot génère une réponse. »</td></tr>
+		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Iterative prompting</strong></td><td style="padding: 10px;">Ajuster la requête après une première réponse.</td><td style="padding: 10px;">« Reformule ta réponse précédente avec des mots plus simples. »</td></tr>
+		                </tbody>
+		            </table>
+		        </div>
+		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+		            Ces techniques sont les briques de base : le niveau 2 les assemble dans une démarche de travail.
+		        </div>
+		
+		        <!-- NIVEAU 1 -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Niveau 1 : les cinq composantes d’un bon prompt</h3>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Rôle</strong><p>Indiquer le rôle attendu de l’IA.</p><em>« Tu es un chercheur en lettres. »</em></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Contexte</strong><p>Situer la tâche.</p><em>« Je prépare une recherche sur l’IA générative. »</em></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Tâche</strong><p>Dire ce qu’il faut faire.</p><em>« Résume l’article suivant. »</em></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Format</strong><p>Spécifier la forme du résultat.</p><em>« Un paragraphe de 100 mots, puis trois mots-clés. »</em></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>5. Contrainte</strong><p>Préciser le style et les limites.</p><em>« Registre académique, sans jargon technique. »</em></div>
+		        </div>
+		        <p><strong>Élément facultatif :</strong> ajouter un exemple de sortie permet de clarifier davantage le format et le style attendus.</p>
+		
+		        <!-- PROMPT STRUCTURE -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Du prompt vague au prompt structuré</h3>
+		        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong style="color: #c0392b;">Avant</strong>
+		                <p><em>« Parle de l’intelligence artificielle. »</em></p>
+		                <p>Réponse générale : l’IA choisit seule l’angle, la longueur et le niveau.</p>
+		            </div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong style="color: #27ae60;">Après : prompt structuré</strong>
+		                <ul>
+		                    <li><strong>Rôle :</strong> Tu es un enseignant en informatique.</li>
+		                    <li><strong>Contexte :</strong> Je prépare un exposé de master sur l’IA générative.</li>
+		                    <li><strong>Tâche :</strong> Explique comment fonctionne un modèle de langage.</li>
+		                    <li><strong>Format :</strong> Deux paragraphes, 200 mots environ.</li>
+		                    <li><strong>Contrainte :</strong> Registre académique, sans jargon technique.</li>
+		                </ul>
+		            </div>
+		        </div>
+		
+		        <!-- NIVEAU 2 -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Un bon prompt ne suffit pas : conduire la conversation</h3>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>Niveau 1 – Rédiger la question</strong>
+		                <p>Une seule demande.</p>
+		                <p><strong>Question :</strong> Comment bien formuler mon message ?</p>
+		                <p><strong>Outil :</strong> la grille Rôle, Contexte, Tâche, Format, Contrainte.</p>
+		            </div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>Niveau 2 – Mener l’entretien</strong>
+		                <p>Une suite de demandes cohérentes.</p>
+		                <p><strong>Question :</strong> Comment enchaîner mes messages jusqu’au résultat ?</p>
+		                <p><strong>Outil :</strong> la démarche en six temps.</p>
+		            </div>
+		        </div>
+		        <p><strong>À retenir :</strong> un bon chercheur sait formuler une question précise et conduire progressivement l’échange avec le chatbot.</p>
+		
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Pourquoi les deux niveaux sont nécessaires</h3>
+		        <ul>
+		            <li><strong>La grille seule :</strong> elle permet de rédiger de bons messages, mais suppose que l’on sait déjà précisément ce que l’on veut.</li>
+		            <li><strong>La démarche seule :</strong> elle donne de bons réflexes, mais les demandes peuvent rester floues.</li>
+		            <li><strong>Les deux ensemble :</strong> chaque étape de la démarche s’appuie sur un prompt précis construit avec la grille à cinq composantes.</li>
+		        </ul>
+		
+		        <!-- SIX STEPS -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">La démarche en six temps</h3>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>1. Cadrer</strong><p>Je ne sais pas encore bien ce que je veux.</p><hr><strong>Résultat :</strong><br>Un sujet précisé.</div>
+		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>2. Explorer</strong><p>Quelles pistes existent ?</p><hr><strong>Résultat :</strong><br>Une piste retenue.</div>
+		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>3. Planifier</strong><p>Comment organiser le travail ?</p><hr><strong>Résultat :</strong><br>Un plan validé.</div>
+		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>4. Produire</strong><p>Quel est mon prompt complet ?</p><hr><strong>Résultat :</strong><br>Un premier texte.</div>
+		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>5. Affiner</strong><p>Comment améliorer cette réponse ?</p><hr><strong>Résultat :</strong><br>Une version améliorée.</div>
+		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>6. Vérifier</strong><p>Est-ce fiable et rigoureux ?</p><hr><strong>Résultat :</strong><br>Un contenu vérifié.</div>
+		        </div>
+		        <p>Chaque temps livre un résultat qui nourrit le suivant : on passe progressivement d’un sujet flou à un travail vérifié.</p>
+		
+		        <!-- CADRER -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">1. Cadrer : partir de ce que l’on sait, même en désordre</h3>
+		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 12px;">
+		            <strong>Parler librement</strong><p>Dictez vos idées en vrac : l’IA peut vous aider à les organiser.</p>
+		            <em>« Voici mes idées en vrac sur l’IA générative dans l’éducation : organise-les en grands thèmes. »</em>
+		        </div>
+		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 12px;">
+		            <strong>Laisser l’IA vous interroger</strong><p>Invitez-la à poser les questions qui lui manquent.</p>
+		            <em>« Avant de répondre, pose-moi les questions utiles pour bien comprendre mon sujet. »</em>
+		        </div>
+		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+		            <strong>Montrer plutôt que décrire</strong><p>Une capture ou une page scannée peut remplacer de longues explications.</p>
+		            <em>« Voici la capture de cette page : résume le passage surligné. »</em>
+		        </div>
+		        <p><strong>Objectif :</strong> enrichir le contexte du futur prompt.</p>
+		
+		        <!-- EXPLORER PLANIFIER -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">2 et 3. Explorer puis planifier : choisir avant d’agir</h3>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>EXPLORER – Demander des options</strong>
+		                <p>Comparez plusieurs pistes avant de choisir, plutôt que d’accepter la première idée.</p>
+		                <em>« Propose trois problématiques pour mon sujet, avec les avantages et les limites de chacune. »</em>
+		            </div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>PLANIFIER – Demander un plan avant d’agir</strong>
+		                <p>Faites établir le plan, relisez-le et corrigez-le avant de demander sa rédaction.</p>
+		                <em>« Construis un plan en trois parties pour la problématique retenue et attends mon accord. »</em>
+		            </div>
+		        </div>
+		
+		        <!-- PRODUIRE -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">4. Produire : la grille entre en jeu</h3>
+		        <p>Le sujet est cadré, la piste choisie et le plan validé : vous savez maintenant ce que vous voulez demander. Produisez le travail partie par partie, plutôt que de demander la rédaction de toute la recherche en une seule fois.</p>
+		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 20px;">
+		            <strong>Exemple : rédiger l’introduction de la première partie</strong>
+		            <ul>
+		                <li><strong>Rôle :</strong> Tu es un chercheur en lettres.</li>
+		                <li><strong>Contexte :</strong> Ma recherche porte sur l’IA générative dans l’éducation ; voici le plan validé et mes notes.</li>
+		                <li><strong>Tâche :</strong> Rédige l’introduction de la première partie.</li>
+		                <li><strong>Format :</strong> Trois paragraphes, 250 mots environ.</li>
+		                <li><strong>Contrainte :</strong> Registre académique ; signale ce qui est à vérifier ; ne cite aucune référence que je n’ai pas fournie.</li>
+		            </ul>
+		        </div>
+		
+		        <!-- AFFINER -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">5. Affiner : faire progresser la réponse</h3>
+		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 12px;">
+		            <strong>Demander une critique</strong><p>Faites relire le texte avec exigence et demandez des améliorations concrètes.</p>
+		            <em>« Relis ce texte comme un directeur de mémoire exigeant : quelles faiblesses vois-tu, et quelles améliorations proposes-tu ? »</em>
+		        </div>
+		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+		            <strong>Itérer avec patience</strong><p>Corrigez par petites touches : chaque nouvelle demande améliore progressivement le résultat.</p>
+		            <em>« Reformule en registre plus sobre et ajoute un exemple tiré de la littérature. »</em>
+		        </div>
+		        <div style="background: #fce9e4; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+		            <strong>Attention :</strong> l’IA peut avoir tendance à approuver ce qu’on lui montre. Une suggestion est une piste, pas un verdict : c’est à vous de juger.
+		        </div>
+		
+		        <!-- VERIFIER -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">6. Vérifier : la responsabilité reste la vôtre</h3>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Références</strong><p>Une référence plausible peut être inventée : recherchez-la dans une base fiable.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Citations</strong><p>Comparez chaque citation avec l’œuvre ou l’article original avant de l’utiliser.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Faits et dates</strong><p>Recoupez les informations avec au moins deux sources fiables.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Rigueur et méthode</strong><p>Respectez les normes académiques et signalez l’usage de l’IA selon les règles applicables.</p></div>
+		        </div>
+		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+		            <strong>Prompt utile :</strong><br>
+		            « Liste les affirmations de ton texte qui nécessitent une vérification, et indique le type de source à consulter. »
+		        </div>
+		
+		        <!-- CAS PRATIQUE -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Cas pratique : du sujet au mémoire vérifié</h3>
+		        <p><strong>Sujet d’exemple :</strong> l’IA générative dans l’éducation.</p>
+		        <ol>
+		            <li><strong>Cadrer :</strong> « Mon sujet : l’IA générative dans l’éducation. Voici mes idées en vrac. Pose-moi les questions utiles avant de commencer. »</li>
+		            <li><strong>Explorer :</strong> « Propose trois problématiques, avec les avantages et les limites de chacune. »</li>
+		            <li><strong>Planifier :</strong> « Construis un plan en trois parties pour la problématique retenue et attends mon accord. »</li>
+		            <li><strong>Produire :</strong> « Tu es un chercheur en lettres. Voici le plan validé : rédige l’introduction en 250 mots, dans un registre académique. »</li>
+		            <li><strong>Affiner :</strong> « Relis ce texte avec exigence : quelles sont ses faiblesses et quelles améliorations proposes-tu ? »</li>
+		            <li><strong>Vérifier :</strong> « Liste les références et les affirmations à vérifier, et indique où les contrôler. »</li>
+		        </ol>
+		
+		        <!-- AVANTAGES -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les avantages de l’ingénierie des requêtes</h3>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Meilleures performances</strong><p>Des requêtes bien conçues donnent des résultats plus précis, pertinents et informatifs.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Moins de biais et de contenus néfastes</strong><p>Le contrôle des consignes et des informations fournies peut réduire certains biais et limiter les contenus inappropriés.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Contrôle et prévisibilité</strong><p>Des réponses plus cohérentes avec les objectifs et les résultats souhaités.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Meilleure expérience utilisateur</strong><p>Des requêtes claires rendent l’interaction plus intuitive et plus satisfaisante.</p></div>
+		        </div>
+		
+		        <!-- BONNES PRATIQUES -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Bonnes pratiques et points de vigilance</h3>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #eaf7ef; padding: 15px; border-radius: 8px;">
+		                <strong style="color: #218c54;">À faire</strong>
+		                <ul>
+		                    <li>Être précis : rôle, contexte, tâche, format et contrainte.</li>
+		                    <li>Fournir le texte ou l’article à traiter.</li>
+		                    <li>Vérifier chaque information dans une source fiable.</li>
+		                    <li>Signaler l’usage de l’IA selon les règles de l’établissement.</li>
+		                </ul>
+		            </div>
+		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;">
+		                <strong style="color: #c0392b;">À éviter</strong>
+		                <ul>
+		                    <li>Les demandes vagues d’un seul mot ou d’une seule phrase.</li>
+		                    <li>Les informations et références jamais vérifiées.</li>
+		                    <li>Le partage de données personnelles ou de textes inédits et confidentiels.</li>
+		                    <li>Le copier-coller sans reformulation ni appropriation du contenu.</li>
+		                </ul>
+		            </div>
+		        </div>
+		
+		        <!-- ATELIER -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Atelier : appliquez les deux niveaux</h3>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>PARTIE A – Réécrire un prompt</strong>
+		                <ul>
+		                    <li>« Parle de ChatGPT. »</li>
+		                    <li>« Résume cet article. »</li>
+		                    <li>« Explique ce code. »</li>
+		                </ul>
+		                <p>Réécrivez chaque prompt avec les cinq composantes : Rôle, Contexte, Tâche, Format et Contrainte. Comparez les réponses.</p>
+		            </div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>PARTIE B – Enchaîner les temps</strong>
+		                <ol>
+		                    <li><strong>Cadrer :</strong> présentez votre sujet et laissez l’IA vous poser des questions.</li>
+		                    <li><strong>Explorer :</strong> demandez trois problématiques avec leurs avantages et limites.</li>
+		                    <li><strong>Planifier :</strong> demandez un plan et attendez votre accord avant de poursuivre.</li>
+		                </ol>
+		            </div>
+		        </div>
+		        <p><strong>Consigne commune :</strong> comparez les réponses obtenues et vérifiez au moins une information.</p>
+		
+		        <!-- CORRECTION -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Exemple de correction de l’atelier</h3>
+		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 20px;">
+		            <strong>« Parle de ChatGPT. » devient :</strong>
+		            <ul>
+		                <li><strong>Rôle :</strong> Tu es enseignant en informatique.</li>
+		                <li><strong>Contexte :</strong> Je prépare un exposé de master sur les chatbots.</li>
+		                <li><strong>Tâche :</strong> Explique comment fonctionne ChatGPT à un public non technique.</li>
+		                <li><strong>Format :</strong> Trois paragraphes, 150 mots environ.</li>
+		                <li><strong>Contrainte :</strong> Ton clair ; indique ce qui est à vérifier.</li>
+		            </ul>
+		        </div>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>« Résume cet article. »</strong><p>Précisez la longueur attendue, le public visé et les idées essentielles à conserver.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>« Explique ce code. »</strong><p>Précisez le langage de programmation, le niveau du public et le degré de détail attendu.</p></div>
+		        </div>
+		
+		        <!-- A RETENIR -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">À retenir</h3>
+		        <div style="background: #203f63; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+		            <ul style="margin: 0; padding-left: 22px;">
+		                <li style="margin-bottom: 12px;">Un bon prompt = Rôle + Contexte + Tâche + Format + Contrainte.</li>
+		                <li style="margin-bottom: 12px;">Une bonne conversation : cadrer, explorer, planifier, produire, affiner et vérifier.</li>
+		                <li style="margin-bottom: 12px;">La grille aide à rédiger chaque message ; la démarche permet de les enchaîner.</li>
+		                <li>Toujours vérifier, adapter et assumer la responsabilité du résultat final.</li>
+		            </ul>
+		        </div>
+		
+		    </div>
+		    </p>
+		</section>
 
         <section id="section6" style="margin-top: 40px;">
             <h2>Section VI : Les outils d’IA accessibles : présentation, démonstration et initiation à leur utilisation (ChatGPT, DeepL, Quillbot)</h2>
