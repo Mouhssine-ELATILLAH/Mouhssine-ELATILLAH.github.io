@@ -600,7 +600,7 @@
         </section>
 
 		<section id="section4" style="margin-top: 40px;">
-		    <h2>Section IV : L’ingénierie des requêtes (Prompt Engineering) : écrire de bons prompts et conduire la conversation avec un chatbot dans un travail de recherche</h2>
+		    <h2>Section IV : L’ingénierie des requêtes (Prompt Engineering) : écrire de bons prompts et conduire la conversation avec un chatbot</h2>
 		    <p>
 		    <div class="cours-ia-container" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2c3e50; line-height: 1.8; max-width: 950px; margin: auto; padding: 20px;">
 		
@@ -952,148 +952,347 @@
 		    </p>
 		</section>
 
-        <section id="section6" style="margin-top: 40px;">
-            <h2>Section VI : Les outils d’IA accessibles : présentation, démonstration et initiation à leur utilisation (ChatGPT, DeepL, Quillbot)</h2>
-            <p><div class="cours-ia-container" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2c3e50; line-height: 1.8; max-width: 950px; margin: auto; padding: 20px;">
-
-	<h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 20px; margin-bottom: 20px; font-size: 1.4em;">L'agent conversationnel : CHATGPT</h3>
-
-    <h4 style="color: #34495e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-size: 1.1em; font-weight: bold;">Introduction</h4>
-
-    <p>L'un des développements les plus remarquables de l'IA à l'heure actuelle est l'émergence de l'agent conversationnel ChatGPT créé par l'entreprise Open AI. Mais, avant d'expliquer son principe de fonctionnement, nous clarifions tout d'abord deux concepts différents, souvent confondus : GPT et ChatGPT.</p>
-
-    <p><strong>GPT vs. ChatGPT</strong></p>
-
-    <p>GPT (Generative Pre-trained Transformer) est un langage de type LLM (Large Language Model) pour le traitement et la génération du langage naturel. Ces modèles sont des modèles d'apprentissage automatique qui sont extrêmement efficaces lorsqu'il s'agit d'effectuer des tâches liées au langage : traduire, résumer des textes, générer du contenu ou du code, etc.</p>
-
-    <p>ChatGPT : C'est un mot-valise : "chat" qui fait référence à une discussion en ligne et "GPT" qui signifie que ChatGPT a été préalablement entraîné pour générer des réponses pertinentes selon le contexte.</p>
-
-    <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
-        Ce qu'il faut retenir c'est que GPT est un modèle de langage qui sert de « cerveau » à l'agent conversationnel ChatGPT et ce, pour tenir des conversations fluides et naturelles avec les utilisateurs. Nous expliquons par la suite les différents stades de l'évolution des modèles GPT.
-    </div>
-
-    <p><strong>Les stades d'évolution des modèles GPT</strong></p>
-	
-	<p>Le concept GPT a été initialement introduit en juin 2018 avec la publication du premier modèle, GPT-1, puis les autres modèles GPT-2, 3 et 4 sont dévoilés en 2019, 2020 et 2023 respectivement. La principale différence réside dans la taille ainsi que les paramètres qui sont passés de 117 millions dans GPT-1 à 1.76 Trillion dans GPT-4. D’autant plus, GPT-4 peut recevoir maintenant des images ce qui constitue une amélioration majeure puisque les versions précédentes de GPT acceptent uniquement les inputs sous forme de texte.</p>
-    <p><strong>GPT-4.5 :</strong> Introduit en 2024 comme une étape intermédiaire entre GPT-4 et GPT-5, GPT-4.5 a amélioré la compréhension contextuelle et la cohérence des réponses. Cette version a optimisé la capacité à gérer des instructions complexes et a renforcé les performances sur des tâches nécessitant un raisonnement multi-étapes, tout en conservant une vitesse de génération rapide et une meilleure sécurité contre les contenus inappropriés.</p>
-
-    <p style="margin-bottom: 30px;"><strong>GPT-5 :</strong> Lancé en 2025, GPT-5 représente un saut significatif dans la génération de texte et la compréhension du langage. Avec des capacités accrues en raisonnement, créativité et synthèse d'informations, GPT-5 offre des interactions plus naturelles et plus fiables, et une meilleure capacité à traiter des contextes très longs. Cette version marque un tournant dans l'évolution des modèles GPT, rapprochant l'IA de conversations quasi humaines.</p>
-
-    <!-- DEEPL SECTION -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Le traducteur : DeepL</h3>
-
-    <p><strong>Qu'est-ce que DeepL ?</strong></p>
-    <p>DeepL est un traducteur en ligne basé sur l'intelligence artificielle, lancé en 2017 par la société allemande DeepL GmbH. Il est aujourd'hui considéré comme l'un des outils de traduction les plus précis et les plus naturels.</p>
-
-    <p><strong>Pourquoi se distingue-t-il ?</strong></p>
-    <ul>
-        <li>Il utilise des réseaux de neurones profonds (Transformers).</li>
-        <li>Il comprend le contexte global d'un texte et l'analyse des mots.</li>
-        <li>Il adapte le style, le ton et les expressions.</li>
-        <li>Contrairement aux anciens traducteurs, DeepL ne traduit pas mot à mot — il traduit le sens.</li>
-    </ul>
-
-    <p><strong>De la traduction traditionnelle à la traduction neuronale</strong></p>
-
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
-        <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #7f8c8d;">
-            <strong>Traditionnelle & Statistique :</strong><br>
-            Traduction par règles ou probabilités de mots. Résultat : mot à mot, mécanique et souvent rigide.
-        </div>
-        <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #27ae60;">
-            <strong>Neuronale (DeepL) :</strong><br>
-            Compréhension du contexte grâce à l'IA. Résultat : traduction fluide, idiomatique et naturelle.
-        </div>
-    </div>
-
-    <p>L'IA a transformé la traduction : on passe d'une approche "grammaticale" à une approche "sémantique et contextuelle".</p>
-
-    <p><strong>Le fonctionnement de DeepL</strong></p>
-    <ul>
-        <li>DeepL repose sur une architecture de réseau de neurones appelée Transformer.</li>
-        <li>Ce modèle "lit" la phrase entière, comprend les relations entre les mots et produit une traduction cohérente.</li>
-        <li>Il apprend à partir de millions de phrases traduites par des humains.</li>
-    </ul>
-
-    <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 30px;">
-        <strong>Exemple :</strong><br>
-        Texte français : "Il pleut des cordes."<br>
-        ❌ PROMT → "It's raining ropes."<br>
-        ✅ DeepL → "It's raining heavily."<br>
-        (DeepL comprend qu'il s'agit d'une expression figurée.)
-    </div>
-	
-	<p><strong>Les avantages de DeepL</strong></p>
-
-	<div style="overflow-x: auto; margin-bottom: 30px;">
-		<table style="width: 100%; border-collapse: collapse; background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-			<thead>
-				<tr style="background-color: #1a5f7a; color: white;">
-					<th style="padding: 12px 15px; text-align: left; border: 1px solid #ddd;">Critères</th>
-					<th style="padding: 12px 15px; text-align: left; border: 1px solid #ddd;">DeepL (IA neuronale)</th>
-					<th style="padding: 12px 15px; text-align: left; border: 1px solid #ddd;">Traducteurs traditionnels</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr>
-					<td style="padding: 12px 15px; border: 1px solid #ddd; font-weight: bold; background-color: #f9f9f9;">Fidélité au sens</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Très élevée</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Moyenne</td>
-				</tr>
-				<tr>
-					<td style="padding: 12px 15px; border: 1px solid #ddd; font-weight: bold; background-color: #f9f9f9;">Fluidité linguistique</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Naturelle et idiomatique</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Rigide</td>
-				</tr>
-				<tr>
-					<td style="padding: 12px 15px; border: 1px solid #ddd; font-weight: bold; background-color: #f9f9f9;">Contexte global</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Pris en compte</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Ignoré</td>
-				</tr>
-				<tr>
-					<td style="padding: 12px 15px; border: 1px solid #ddd; font-weight: bold; background-color: #f9f9f9;">Expressions et proverbes</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Bien traduits</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Littéraux</td>
-				</tr>
-				<tr>
-					<td style="padding: 12px 15px; border: 1px solid #ddd; font-weight: bold; background-color: #f9f9f9;">Adaptation au style</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Oui (formel, neutre, poétique...)</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Non</td>
-				</tr>
-				<tr>
-					<td style="padding: 12px 15px; border: 1px solid #ddd; font-weight: bold; background-color: #f9f9f9;">Utilisation professionnelle</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Traduction, recherche, rédaction</td>
-					<td style="padding: 12px 15px; border: 1px solid #ddd;">Limitée</td>
-				</tr>
-			</tbody>
-		</table>
-	</div>
-	
-	<p style="display: flex; align-items: center; font-size: 1.1em; color: #1a5f7a; font-weight: 600; margin: 20px 0;">
-		<span style="font-size: 1.4em; margin-right: 12px;">💡</span>
-		DeepL ne traduit pas seulement les mots : il interprète les idées.
-	</p>
-
-    <!-- QUILLBOT SECTION -->
-    <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">L'outil IA de reformulation : QuillBot</h3>
-
-    <p><strong>Introduction</strong></p>
-    <p>QuillBot est un outil de révision et de reformulation de textes en ligne. Basé sur des modèles d'intelligence artificielle pour : Réécrire un texte, améliorer la clarté, proposer des synonymes et corriger des erreurs.</p>
-
-    <p><strong>Idée clé :</strong> QuillBot n'invente pas le sens, il restructure et améliore le texte.</p>
-
-    <p><strong>Fonctionnalités principales :</strong></p>
-    <ul>
-        <li><strong>Paraphrasing :</strong> Réécrit dans un style différent (formel, créatif...).</li>
-        <li><strong>Grammar Checker :</strong> Corrige les fautes grammaticales.</li>
-        <li><strong>Synonym Finder :</strong> Propose des alternatives lexicales.</li>
-        <li><strong>Summarizer :</strong> Résume automatiquement un texte long.</li>
-    </ul>
-
-    <p><strong>Comment ça marche ?</strong> L'utilisateur copie son texte, l'IA analyse la structure et le sens, puis elle propose plusieurs versions réécrites. QuillBot utilise des modèles NLP (Transformer), similaires à ceux de GPT, mais orientés vers l'amélioration de texte.</p>
-
-</div></p>
-        </section>
+		<section id="section5" style="margin-top: 40px;">
+		    <h2>Section V : Claude et les skills – Prise en main pratique de la version gratuite, puis création de vos premiers skills</h2>
+		    <p>
+		    <div class="cours-ia-container" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2c3e50; line-height: 1.8; max-width: 950px; margin: auto; padding: 20px;">
+		
+		        <!-- INTRODUCTION -->
+		        <div style="margin-bottom: 30px;">
+		            <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Objectifs de la séance</h3>
+		            <ul>
+		                <li>Découvrir l’environnement de travail de Claude et ses principales fonctionnalités.</li>
+		                <li>Apprendre à démarrer une conversation et à joindre des documents.</li>
+		                <li>Comprendre les limites de la version gratuite et les moyens de gérer son utilisation.</li>
+		                <li>Comprendre ce qu’est un skill et le distinguer d’un prompt, d’un connecteur et d’un plug-in.</li>
+		                <li>Créer, importer, tester et améliorer un premier skill adapté à une tâche universitaire.</li>
+		            </ul>
+		        </div>
+		
+		        <!-- PLAN -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Plan de la séance</h3>
+		        <ol>
+		            <li><strong>Partie 1 – Découvrir Claude :</strong> définition, écran d’accueil, menu, démarrage d’une conversation et limites de la version Free.</li>
+		            <li><strong>Partie 2 – Maîtriser les skills :</strong> définition, différence entre skill, connecteur et plug-in, importation et création.</li>
+		            <li><strong>Mise en pratique :</strong> créer un skill, le tester, l’améliorer et respecter les règles de sécurité.</li>
+		        </ol>
+		
+		        <!-- CLAUDE -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Qu’est-ce que Claude ?</h3>
+		        <p><strong>Définition :</strong> Claude est un assistant conversationnel fondé sur un grand modèle de langage (LLM), développé par la société Anthropic. Il traite et produit du texte à partir d’instructions formulées en langage naturel, appelées prompts.</p>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Dialoguer</strong><p>Poser des questions, reformuler, résumer et expliquer des notions.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Analyser</strong><p>Joindre un document PDF, un texte ou une image et en extraire les informations essentielles.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Produire</strong><p>Rédiger des documents, des tableaux et de petites pages ou applications appelées artéfacts.</p></div>
+		        </div>
+		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 30px;">
+		            <strong>Point de vigilance :</strong> Claude peut produire des réponses plausibles, mais cela ne garantit pas leur exactitude. Les faits, les dates, les citations et les références doivent toujours être vérifiés.
+		        </div>
+		
+		        <!-- INTERFACE -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Découvrir l’écran d’accueil de Claude</h3>
+		        <p>L’écran d’accueil permet de démarrer une conversation et de choisir les éléments nécessaires à votre demande.</p>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Forfait</strong><p>Indique l’offre utilisée, par exemple Free, avec ses limites d’utilisation.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Zone de saisie</strong><p>Espace dans lequel vous formulez votre prompt et décrivez la tâche.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Bouton +</strong><p>Permet de joindre un fichier ou une image à la conversation.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Modèle et effort</strong><p>Permet de choisir le modèle et le niveau d’effort de réflexion, selon les options disponibles.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>5. Envoyer</strong><p>Transmet votre demande. Le microphone voisin permet également de dicter un message.</p></div>
+		        </div>
+		
+		        <!-- MENU -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Le menu latéral : où trouver quoi ?</h3>
+		        <div style="overflow-x: auto; margin-bottom: 20px;">
+		            <table style="width: 100%; border-collapse: collapse;">
+		                <thead><tr style="background: #203f63; color: white;"><th style="padding: 10px; text-align: left;">Rubrique</th><th style="padding: 10px; text-align: left;">Utilité</th></tr></thead>
+		                <tbody>
+		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Créer</strong></td><td style="padding: 10px;">Ouvre une nouvelle conversation (raccourci Ctrl + N).</td></tr>
+		                    <tr><td style="padding: 10px;"><strong>Rechercher</strong></td><td style="padding: 10px;">Retrouve une ancienne conversation.</td></tr>
+		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Projets</strong></td><td style="padding: 10px;">Regroupe des fichiers et des consignes réutilisables autour d’un même sujet.</td></tr>
+		                    <tr><td style="padding: 10px;"><strong>Artéfacts</strong></td><td style="padding: 10px;">Permet de retrouver les documents et les pages créés par Claude.</td></tr>
+		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Plug-ins</strong></td><td style="padding: 10px;">Donne accès aux skills et aux connecteurs.</td></tr>
+		                    <tr><td style="padding: 10px;"><strong>Conversations</strong></td><td style="padding: 10px;">Affiche l’historique pour reprendre un travail précédent.</td></tr>
+		                </tbody>
+		            </table>
+		        </div>
+		
+		        <!-- FIVE GESTURES -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Bien démarrer une conversation en cinq gestes</h3>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>1. Ouvrir</strong><p>Cliquez sur « Créer » ou utilisez Ctrl + N pour démarrer un nouveau sujet.</p></div>
+		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>2. Régler</strong><p>Conservez les paramètres par défaut, sauf besoin particulier.</p></div>
+		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>3. Écrire</strong><p>Précisez le rôle, le contexte, la tâche, le format et les contraintes.</p></div>
+		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>4. Joindre</strong><p>Utilisez le bouton + pour ajouter un PDF, un texte ou une image utile.</p></div>
+		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>5. Itérer</strong><p>Demandez des améliorations, des variantes ou des précisions.</p></div>
+		        </div>
+		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 30px;">
+		            <strong>Exemple de prompt :</strong><br>
+		            « Tu es un assistant pédagogique. Je prépare un exposé de 10 minutes. Voici mon plan en pièce jointe. Propose trois améliorations sous forme de liste, avec un ton clair. »
+		        </div>
+		
+		        <!-- FREE LIMITS -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les limites de la version gratuite : comprendre le réservoir</h3>
+		        <p>L’utilisation de Claude peut être soumise à plusieurs limites. Dans le cours, le terme « réservoir » désigne la capacité d’utilisation disponible avant le renouvellement des limites.</p>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Fenêtre de 5 heures</strong><p>Le compteur démarre avec le premier message et la capacité se renouvelle selon une fenêtre de cinq heures.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Limite hebdomadaire</strong><p>Une autre limite peut s’appliquer et se renouveler à une date propre au compte.</p></div>
+		        </div>
+		        <p>Les plafonds et les modalités varient selon l’offre, le modèle et les conditions du service. Les indications ci-dessous reprennent le tableau présenté dans le support de cours ; elles ne constituent pas une garantie de quotas fixes.</p>
+		        <div style="overflow-x: auto; margin-bottom: 20px;">
+		            <table style="width: 100%; border-collapse: collapse;">
+		                <thead><tr style="background: #203f63; color: white;"><th style="padding: 10px; text-align: left;">Offre</th><th style="padding: 10px; text-align: left;">Minuteurs indiqués dans le support</th><th style="padding: 10px; text-align: left;">Capacité relative indiquée</th></tr></thead>
+		                <tbody>
+		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Free et Pro</strong></td><td style="padding: 10px;">Les deux minuteurs</td><td style="padding: 10px;">Réservoir de base pour Free.</td></tr>
+		                    <tr><td style="padding: 10px;"><strong>Max</strong></td><td style="padding: 10px;">Les deux minuteurs</td><td style="padding: 10px;">Capacité supérieure à Pro selon l’offre.</td></tr>
+		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Ultra</strong></td><td style="padding: 10px;">Hebdomadaire seulement, selon le support</td><td style="padding: 10px;">Capacité relative plus élevée.</td></tr>
+		                </tbody>
+		            </table>
+		        </div>
+		
+		        <!-- TOKENS -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Tout se mesure en tokens</h3>
+		        <p>Un modèle de langage ne traite pas nécessairement le texte mot par mot. Il le découpe en unités appelées <strong>tokens</strong>. Un token peut correspondre à un mot, à une partie de mot ou à un signe de ponctuation.</p>
+		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+		            <strong>Exemple illustratif :</strong>
+		            <p>La phrase anglaise « Claude reads your project, writes the code » peut être découpée en plusieurs tokens. Le nombre de tokens dépend de la langue, des mots utilisés et du tokenizer du modèle.</p>
+		            <p>À longueur comparable, un texte en arabe peut nécessiter davantage de tokens qu’un texte en anglais. Le rapport exact varie : il ne faut donc pas considérer une conversion fixe comme une règle universelle.</p>
+		        </div>
+		
+		        <!-- CONSUMPTION -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Ce qui consomme le plus rapidement le réservoir</h3>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;"><strong>Réflexion plus profonde</strong><p>Un effort de réflexion élevé peut mobiliser davantage de ressources.</p></div>
+		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;"><strong>Modèle plus puissant</strong><p>Certains modèles ou modes avancés peuvent consommer davantage.</p></div>
+		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;"><strong>Outils et connecteurs</strong><p>L’utilisation de fonctionnalités supplémentaires peut augmenter la consommation.</p></div>
+		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;"><strong>Conversation très longue</strong><p>Un historique volumineux et de nombreux fichiers peuvent demander plus de ressources.</p></div>
+		        </div>
+		        <p>Une question courte et bien ciblée est généralement plus économique qu’une longue série de demandes répétitives.</p>
+		
+		        <!-- SIX REFLEXES -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Six réflexes pour économiser son réservoir</h3>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Planifier d’abord</strong><p>Définissez votre objectif avant de commencer à écrire.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Regrouper</strong><p>Posez plusieurs questions liées dans un même message bien structuré.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Utiliser un Project</strong><p>Regroupez les fichiers et consignes d’un même travail pour les réutiliser.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Garder un modèle adapté</strong><p>Évitez les modèles ou niveaux d’effort avancés lorsqu’ils ne sont pas nécessaires.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>5. Un sujet, un chat</strong><p>Ouvrez une nouvelle conversation pour un nouveau sujet afin de garder le contexte clair.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>6. Savoir attendre</strong><p>Si une limite est atteinte, consultez le moment de renouvellement indiqué par votre compte.</p></div>
+		        </div>
+		
+		        <!-- SKILLS INTRO -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 40px; margin-bottom: 20px; font-size: 1.4em;">Partie 2 : les skills dans Claude</h3>
+		        <div style="background: #203f63; color: white; padding: 18px; border-radius: 8px; margin-bottom: 25px;">
+		            <strong>Idée centrale :</strong> enregistrer ses meilleures méthodes de travail pour pouvoir les réutiliser facilement, sans devoir reformuler toutes les consignes à chaque fois.
+		        </div>
+		
+		        <!-- SKILL DEFINITION -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Qu’est-ce qu’un skill ?</h3>
+		        <p><strong>Définition :</strong> un skill est un ensemble d’instructions enregistrées qui décrit une méthode pour réaliser une tâche précise. Claude peut le mobiliser lorsque la demande correspond à son objectif.</p>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong style="color: #c0392b;">Un prompt</strong>
+		                <ul><li>Une demande ponctuelle.</li><li>À reformuler à chaque utilisation.</li><li>Reste liée à la conversation en cours.</li></ul>
+		            </div>
+		            <div style="background: #eaf7ef; padding: 15px; border-radius: 8px;">
+		                <strong style="color: #218c54;">Un skill</strong>
+		                <ul><li>Une méthode enregistrée.</li><li>Réutilisable dans différentes conversations.</li><li>Chargée lorsque la tâche correspond à sa description.</li></ul>
+		            </div>
+		        </div>
+		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+		            <strong>Analogie :</strong> le prompt est une consigne orale donnée ponctuellement ; le skill est une fiche de procédure que Claude consulte pour appliquer une méthode de travail.
+		        </div>
+		
+		        <!-- DIFFERENCE -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Skill, connecteur et plug-in : quelle différence ?</h3>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Skill – « la recette »</strong><p>Des instructions qui expliquent comment réaliser une tâche : résumer un article, préparer une fiche de lecture ou mettre en forme un devoir.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Connecteur – « la porte »</strong><p>Un accès à une application ou à un service externe, par exemple un espace de stockage, une messagerie ou un calendrier.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Plug-in – « la boîte »</strong><p>Un ensemble installable pouvant regrouper des skills et des connecteurs.</p></div>
+		        </div>
+		        <p><strong>Dans cette séance :</strong> nous nous concentrons principalement sur les skills et leur création.</p>
+		
+		        <!-- PLUGINS PAGE -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Découvrir la page Plug-ins</h3>
+		        <ol>
+		            <li><strong>Filtrer :</strong> afficher tous les éléments, uniquement les connecteurs ou uniquement les skills.</li>
+		            <li><strong>Ajouter :</strong> accéder aux options d’importation, de création ou de connexion.</li>
+		            <li><strong>Choisir une action :</strong> importer un plug-in, ajouter un connecteur personnalisé, créer un plug-in, créer avec Claude ou consulter une marketplace selon les options disponibles.</li>
+		        </ol>
+		
+		        <!-- THREE METHODS -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Trois façons d’obtenir un skill</h3>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Utiliser un skill existant</strong><p>Certains skills peuvent être déjà inclus, notamment pour travailler avec des fichiers Word, Excel, PowerPoint ou PDF, selon les fonctionnalités disponibles.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Importer un skill</strong><p>Ajouter un fichier provenant d’une source de confiance, par exemple au format .skill, .zip ou .md selon l’interface.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Créer un skill</strong><p>Le créer manuellement, demander à Claude de le construire ou partir d’une conversation déjà réussie.</p></div>
+		        </div>
+		
+		        <!-- MANUAL CREATION -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Créer un skill à la main</h3>
+		        <p>La création manuelle consiste à définir le nom du skill, sa description et les instructions contenues dans le fichier <strong>SKILL.md</strong>.</p>
+		        <ol>
+		            <li><strong>Nom :</strong> choisissez un nom court, en minuscules, avec des tirets, par exemple <code>resume-article</code>.</li>
+		            <li><strong>Description :</strong> expliquez clairement la tâche réalisée et les situations dans lesquelles Claude doit utiliser le skill.</li>
+		            <li><strong>SKILL.md :</strong> rédigez les instructions en langage simple, avec les étapes, le format de sortie et les règles à respecter.</li>
+		            <li><strong>Enregistrement :</strong> relisez le contenu et enregistrez la version pour valider le skill.</li>
+		        </ol>
+		
+		        <!-- TEMPLATE -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Modèle de fichier SKILL.md prêt à adapter</h3>
+		        <p>Voici un exemple de skill destiné à résumer un article universitaire. Il illustre la structure générale d’un fichier de consignes.</p>
+		        <pre style="white-space: pre-wrap; background: #203f63; color: white; padding: 18px; border-radius: 8px; overflow-x: auto;">---
+		name: resume-article
+		description: Résume un article universitaire. À utiliser quand l'utilisateur fournit un article en PDF ou Word.
+		---
+		
+		# Entrée
+		Un article en PDF ou Word. S'il manque, le demander.
+		
+		# Étapes
+		1. Repérer la thèse de l'auteur.
+		2. Identifier la méthode utilisée.
+		3. Relever les principaux résultats et les limites.
+		
+		# Format
+		- Un paragraphe de 200 mots maximum.
+		- Présenter les éléments dans l'ordre : thèse, méthode, résultats, limites.
+		- Ajouter une ligne « Mots-clés : » suivie de cinq mots-clés.
+		- Répondre dans la langue de l'article.
+		
+		# Règle
+		Ne rien inventer. Signaler les informations absentes ou incertaines.</pre>
+		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-top: 15px; margin-bottom: 30px;">
+		            <strong>À retenir :</strong> le nom permet d’identifier le skill ; la description indique quand l’utiliser ; le fichier SKILL.md explique précisément comment travailler et quel résultat produire.
+		        </div>
+		
+		        <!-- CREATE WITH CLAUDE -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Créer un skill avec Claude, pas à pas</h3>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Ouvrir</strong><p>Plug-ins › Ajouter › Créer avec Claude, selon l’interface.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Décrire</strong><p>Expliquez la tâche répétitive que vous souhaitez automatiser ou standardiser.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Répondre</strong><p>Claude peut poser des questions pour préciser le fonctionnement souhaité.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Relire</strong><p>Examinez les instructions proposées et corrigez-les si nécessaire.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>5. Enregistrer</strong><p>Validez et enregistrez le skill après vérification.</p></div>
+		        </div>
+		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 30px;">
+		            <strong>Exemple de demande :</strong><br>
+		            « Aide-moi à créer un skill pour résumer des articles universitaires. Pose-moi d’abord les questions nécessaires afin de définir le format, les étapes et les règles à respecter. »
+		        </div>
+		
+		        <!-- FROM CONVERSATION -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Créer un skill à partir d’une conversation réussie</h3>
+		        <p>Il est possible de transformer une méthode construite progressivement dans une conversation en un skill réutilisable.</p>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Travailler</strong><p>Commencez par une demande réelle, puis corrigez et ajustez le résultat.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Valider</strong><p>Continuez jusqu’à obtenir une méthode et un format qui vous conviennent.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Demander</strong><p>Demandez à Claude de transformer la méthode validée en skill.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Ajouter</strong><p>Relisez le fichier produit, puis ajoutez-le à vos skills.</p></div>
+		        </div>
+		
+		        <!-- END PROMPT -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Le prompt de fin de conversation</h3>
+		        <p>À la fin d’une conversation qui a permis de construire une bonne méthode, utilisez une demande explicite pour en extraire les consignes finales.</p>
+		        <div style="background: #203f63; color: white; padding: 18px; border-radius: 8px; margin-bottom: 20px;">
+		            <strong>À copier à la fin de la conversation :</strong>
+		            <p>« Prends en compte tout le contenu de cette conversation, y compris mes corrections et mes modifications. Dégage la méthode finale que nous avons validée et rédige-la sous forme de skill (fichier SKILL.md) : un nom court, une description précisant quand l’utiliser, les étapes, le format de sortie et les règles. Pose-moi les questions nécessaires avant de finaliser. »</p>
+		        </div>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Avant d’enregistrer</strong><ul><li>Vérifier le nom et la description.</li><li>S’assurer que les corrections figurent dans les règles.</li><li>Éviter d’intégrer des données personnelles ou confidentielles.</li></ul></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Ajouter dans Claude</strong><ul><li>Ouvrir Plug-ins puis Ajouter.</li><li>Créer un plug-in ou importer le fichier selon le parcours disponible.</li><li>Relire les instructions avant validation.</li></ul></div>
+		        </div>
+		
+		        <!-- IMPORT -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Importer un skill pas à pas</h3>
+		        <ol>
+		            <li><strong>Accéder à l’importation :</strong> ouvrez Plug-ins › Ajouter › Importer un plug-in ou l’option d’importation de skill disponible.</li>
+		            <li><strong>Déposer le fichier :</strong> sélectionnez ou faites glisser le fichier accepté (.skill, .zip ou .md, selon l’interface).</li>
+		            <li><strong>Vérifier son contenu :</strong> assurez-vous que le fichier contient les instructions attendues et que le SKILL.md se trouve à l’emplacement requis par le format.</li>
+		            <li><strong>Importer :</strong> lancez l’importation et vérifiez que le skill apparaît dans votre espace.</li>
+		            <li><strong>Tester :</strong> effectuez une petite demande pour confirmer que le skill fonctionne comme prévu.</li>
+		        </ol>
+		        <div style="background: #fce9e4; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+		            <strong>Sécurité :</strong> n’importez que des fichiers provenant de sources fiables. Un fichier de skill contient des instructions qui peuvent influencer les réponses de l’assistant.
+		        </div>
+		
+		        <!-- TEST AND IMPROVE -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Tester et améliorer votre skill</h3>
+		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Tester</strong><p>Utilisez un petit exemple réel et représentatif.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Comparer</strong><p>Comparez le résultat obtenu avec celui que vous attendiez.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Ajuster</strong><p>Demandez à Claude de modifier les instructions pour corriger les écarts.</p></div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Enregistrer</strong><p>Sauvegardez la nouvelle version et recommencez le test si nécessaire.</p></div>
+		        </div>
+		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 30px;">
+		            <strong>Exemple de demande d’ajustement :</strong><br>
+		            « Mets à jour le skill resume-article : les résumés doivent désormais se terminer par une question de discussion. »
+		        </div>
+		
+		        <!-- GOOD PRACTICES -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Bonnes pratiques et sécurité</h3>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #eaf7ef; padding: 15px; border-radius: 8px;">
+		                <strong style="color: #218c54;">À faire</strong>
+		                <ul>
+		                    <li>Lire le fichier SKILL.md avant l’importation.</li>
+		                    <li>Créer un skill pour une tâche précise.</li>
+		                    <li>Rédiger une description claire et utile.</li>
+		                    <li>Tester le skill sur un exemple concret.</li>
+		                    <li>Enregistrer les versions et les mises à jour.</li>
+		                </ul>
+		            </div>
+		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;">
+		                <strong style="color: #c0392b;">À éviter</strong>
+		                <ul>
+		                    <li>Importer un plug-in ou un skill de source inconnue.</li>
+		                    <li>Inscrire des mots de passe ou des données personnelles.</li>
+		                    <li>Créer un skill « fourre-tout » qui tente de tout faire.</li>
+		                    <li>Faire confiance au résultat sans le relire.</li>
+		                    <li>Oublier de mettre à jour les instructions.</li>
+		                </ul>
+		            </div>
+		        </div>
+		
+		        <!-- WORKSHOP -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Atelier : créer votre premier skill en 15 minutes</h3>
+		        <p>Choisissez une tâche universitaire répétitive que vous réalisez régulièrement. L’objectif est de transformer votre manière de travailler en une procédure réutilisable.</p>
+		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>Les cinq étapes de l’atelier</strong>
+		                <ol>
+		                    <li><strong>Choisir :</strong> identifiez une tâche répétitive.</li>
+		                    <li><strong>Créer :</strong> utilisez la création avec Claude ou une conversation réussie.</li>
+		                    <li><strong>Répondre :</strong> précisez les consignes en répondant aux questions de Claude.</li>
+		                    <li><strong>Enregistrer :</strong> relisez et enregistrez le skill.</li>
+		                    <li><strong>Tester :</strong> essayez-le sur un nouveau document, avec puis sans le skill.</li>
+		                </ol>
+		            </div>
+		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+		                <strong>Idées de skills pour les étudiants</strong>
+		                <ul>
+		                    <li>Résumer un article scientifique.</li>
+		                    <li>Reformuler un texte en registre académique.</li>
+		                    <li>Préparer une fiche de lecture.</li>
+		                    <li>Relire et corriger un devoir.</li>
+		                    <li>Transformer des notes en plan structuré.</li>
+		                </ul>
+		            </div>
+		        </div>
+		        <p><strong>Consigne :</strong> choisissez une tâche, créez votre skill, puis vérifiez si le résultat est conforme à vos attentes. Notez une amélioration à apporter.</p>
+		
+		        <!-- TAKEAWAYS -->
+		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">À retenir</h3>
+		        <div style="background: #203f63; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+		            <ul style="margin: 0; padding-left: 22px;">
+		                <li style="margin-bottom: 12px;">La version gratuite de Claude comporte des limites d’utilisation : il faut planifier et optimiser ses demandes.</li>
+		                <li style="margin-bottom: 12px;">Un skill est une méthode enregistrée, réutilisable pour une tâche précise.</li>
+		                <li style="margin-bottom: 12px;">Le moyen le plus simple de créer un skill peut être de transformer une conversation réussie en instructions réutilisables.</li>
+		                <li>Importer uniquement des skills de confiance, les tester et vérifier leurs résultats avant de les utiliser dans un travail universitaire.</li>
+		            </ul>
+		        </div>
+		
+		    </div>
+		    </p>
+		</section>
         
     </article>
 
