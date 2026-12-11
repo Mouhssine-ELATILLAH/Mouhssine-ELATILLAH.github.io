@@ -597,702 +597,370 @@
     Les modèles d’images génératifs produisent de nouvelles images. Ils peuvent aussi générer la légende de l’image, effectuer une recherche par image comme étant le cas de CLIP. Ils peuvent aussi générer la complétion d’une image abimée comme le cas de CoModGAN.</p>
 
 </div></p>
-        </section>
-
-		<section id="section4" style="margin-top: 40px;">
-		    <h2>Section IV : L’ingénierie des requêtes (Prompt Engineering) : écrire de bons prompts et conduire la conversation avec un chatbot</h2>
-		    <p>
-		    <div class="cours-ia-container" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2c3e50; line-height: 1.8; max-width: 950px; margin: auto; padding: 20px;">
-		
-		        <!-- INTRODUCTION -->
-		        <div style="margin-bottom: 30px;">
-		            <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Objectifs de la séance</h3>
-		            <ul>
-		                <li>Comprendre ce qu’est un prompt et ce que fait (ou ne fait pas) un chatbot.</li>
-		                <li>Structurer un prompt précis grâce à une grille à cinq composantes.</li>
-		                <li>Conduire une conversation en six temps, du sujet flou au résultat vérifié.</li>
-		                <li>Pratiquer ces méthodes sur des demandes typiques d’un travail de master.</li>
-		            </ul>
-		        </div>
-		
-		        <!-- PLAN -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Plan de la séance</h3>
-		        <ol>
-		            <li><strong>Fondamentaux :</strong> prompt, types de prompts et limites d’un chatbot.</li>
-		            <li><strong>Niveau 1 – Le prompt :</strong> la grille à cinq composantes, du prompt vague au prompt structuré.</li>
-		            <li><strong>Niveau 2 – La conversation :</strong> une démarche en six temps : cadrer, explorer, planifier, produire, affiner et vérifier.</li>
-		            <li><strong>Pratique :</strong> cas du mémoire, bonnes pratiques et atelier.</li>
-		        </ol>
-		
-		        <!-- POURQUOI APPRENDRE -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Pourquoi apprendre à parler à une IA ?</h3>
-		        <ul>
-		            <li>L’IA répond à partir des instructions et des informations qu’on lui fournit.</li>
-		            <li>Formuler un bon prompt revient à penser et à s’exprimer avec précision.</li>
-		            <li>L’ingénierie des requêtes permet d’améliorer la pertinence et la qualité des réponses.</li>
-		        </ul>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #c0392b;">
-		                <strong style="color: #c0392b;">❌ Prompt vague</strong><br>
-		                « Parle de l’intelligence artificielle. »
-		                <p>Réponse générale, sans angle, longueur ni niveau de détail définis.</p>
-		            </div>
-		            <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #27ae60;">
-		                <strong style="color: #27ae60;">✅ Prompt précis</strong><br>
-		                « Explique en 100 mots la différence entre apprentissage supervisé et non supervisé, avec un exemple. »
-		                <p>Réponse ciblée : objet, longueur et angle sont définis.</p>
-		            </div>
-		        </div>
-		
-		        <!-- DEFINITION -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Qu’est-ce que l’ingénierie des requêtes ?</h3>
-		        <p><strong>Définition :</strong><br>
-		        L’ingénierie des requêtes est l’art de concevoir des instructions claires et efficaces pour guider un modèle d’IA.</p>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Guider</strong><br>Le modèle vers une réponse utile.</div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Réduire</strong><br>L’ambiguïté de la demande.</div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Structurer</strong><br>Sa propre réflexion et le travail demandé.</div>
-		        </div>
-		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
-		            <strong>Exemple :</strong><br>
-		            « Décris en 200 mots comment l’IA peut améliorer le diagnostic médical. »
-		        </div>
-		
-		        <!-- LIMITES CHATBOT -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Ce qu’un chatbot fait, et ne fait pas</h3>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>Il prédit</strong><p>Il génère le texte le plus probable ; il ne « comprend » pas comme un être humain.</p>
-		            </div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>Il peut se tromper</strong><p>Des faits, des dates ou des références bibliographiques peuvent être inventés : ce sont les hallucinations.</p>
-		            </div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>Il dépend du prompt</strong><p>Plus vous fournissez de contexte et d’extraits pertinents, plus la réponse peut être adaptée.</p>
-		            </div>
-		        </div>
-		        <div style="background: #203f63; color: white; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
-		            <strong>Règle de base :</strong> toute information, date ou référence doit être vérifiée dans une source fiable.
-		        </div>
-		
-		        <!-- DEFINITION PROMPT -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Qu’est-ce qu’un « prompt » ?</h3>
-		        <p><strong>Définition :</strong> un prompt est l’instruction ou la question donnée à un modèle d’IA pour générer une réponse. Plus il est clair et précis, meilleure est la réponse.</p>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>Question simple</strong><p>Demande directe.</p><em>« Qu’est-ce qu’un réseau de neurones ? »</em>
-		            </div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>Instruction</strong><p>Consigne spécifique sur un texte.</p><em>« Reformule ce paragraphe dans un registre académique. »</em>
-		            </div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>Texte à compléter ou à transformer</strong><p>L’IA continue ou modifie le texte fourni.</p><em>« Complète cette explication du cloud par un exemple concret. »</em>
-		            </div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>Exemple guidé</strong><p>Un ou plusieurs exemples sont fournis avant la réponse.</p><em>« Voici deux définitions courtes (IA, données). Définis de même le deep learning. »</em>
-		            </div>
-		        </div>
-		
-		        <!-- TYPES DE PROMPTS -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les principaux types de prompts</h3>
-		        <div style="overflow-x: auto; margin-bottom: 20px;">
-		            <table style="width: 100%; border-collapse: collapse;">
-		                <thead><tr style="background: #203f63; color: white;">
-		                    <th style="padding: 10px; text-align: left;">Type</th><th style="padding: 10px; text-align: left;">Principe</th><th style="padding: 10px; text-align: left;">Exemple</th>
-		                </tr></thead>
-		                <tbody>
-		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Zero-shot</strong></td><td style="padding: 10px;">Aucune indication ni exemple.</td><td style="padding: 10px;">« Résume ce texte sur l’IA. »</td></tr>
-		                    <tr><td style="padding: 10px;"><strong>Few-shot</strong></td><td style="padding: 10px;">Fournir un exemple de ce qu’on attend.</td><td style="padding: 10px;">« “Python → langage”, “Chrome → navigateur”. Classe maintenant “TensorFlow”. »</td></tr>
-		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Role prompting</strong></td><td style="padding: 10px;">Donner un rôle à l’IA.</td><td style="padding: 10px;">« Tu es ingénieur en IA : explique ce qu’est un modèle de langage à un débutant. »</td></tr>
-		                    <tr><td style="padding: 10px;"><strong>Chain-of-thought</strong></td><td style="padding: 10px;">Demander une explication structurée, étape par étape.</td><td style="padding: 10px;">« Explique les principales étapes par lesquelles un chatbot génère une réponse. »</td></tr>
-		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Iterative prompting</strong></td><td style="padding: 10px;">Ajuster la requête après une première réponse.</td><td style="padding: 10px;">« Reformule ta réponse précédente avec des mots plus simples. »</td></tr>
-		                </tbody>
-		            </table>
-		        </div>
-		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
-		            Ces techniques sont les briques de base : le niveau 2 les assemble dans une démarche de travail.
-		        </div>
-		
-		        <!-- NIVEAU 1 -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Niveau 1 : les cinq composantes d’un bon prompt</h3>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Rôle</strong><p>Indiquer le rôle attendu de l’IA.</p><em>« Tu es un chercheur en lettres. »</em></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Contexte</strong><p>Situer la tâche.</p><em>« Je prépare une recherche sur l’IA générative. »</em></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Tâche</strong><p>Dire ce qu’il faut faire.</p><em>« Résume l’article suivant. »</em></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Format</strong><p>Spécifier la forme du résultat.</p><em>« Un paragraphe de 100 mots, puis trois mots-clés. »</em></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>5. Contrainte</strong><p>Préciser le style et les limites.</p><em>« Registre académique, sans jargon technique. »</em></div>
-		        </div>
-		        <p><strong>Élément facultatif :</strong> ajouter un exemple de sortie permet de clarifier davantage le format et le style attendus.</p>
-		
-		        <!-- PROMPT STRUCTURE -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Du prompt vague au prompt structuré</h3>
-		        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong style="color: #c0392b;">Avant</strong>
-		                <p><em>« Parle de l’intelligence artificielle. »</em></p>
-		                <p>Réponse générale : l’IA choisit seule l’angle, la longueur et le niveau.</p>
-		            </div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong style="color: #27ae60;">Après : prompt structuré</strong>
-		                <ul>
-		                    <li><strong>Rôle :</strong> Tu es un enseignant en informatique.</li>
-		                    <li><strong>Contexte :</strong> Je prépare un exposé de master sur l’IA générative.</li>
-		                    <li><strong>Tâche :</strong> Explique comment fonctionne un modèle de langage.</li>
-		                    <li><strong>Format :</strong> Deux paragraphes, 200 mots environ.</li>
-		                    <li><strong>Contrainte :</strong> Registre académique, sans jargon technique.</li>
-		                </ul>
-		            </div>
-		        </div>
-		
-		        <!-- NIVEAU 2 -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Un bon prompt ne suffit pas : conduire la conversation</h3>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>Niveau 1 – Rédiger la question</strong>
-		                <p>Une seule demande.</p>
-		                <p><strong>Question :</strong> Comment bien formuler mon message ?</p>
-		                <p><strong>Outil :</strong> la grille Rôle, Contexte, Tâche, Format, Contrainte.</p>
-		            </div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>Niveau 2 – Mener l’entretien</strong>
-		                <p>Une suite de demandes cohérentes.</p>
-		                <p><strong>Question :</strong> Comment enchaîner mes messages jusqu’au résultat ?</p>
-		                <p><strong>Outil :</strong> la démarche en six temps.</p>
-		            </div>
-		        </div>
-		        <p><strong>À retenir :</strong> un bon chercheur sait formuler une question précise et conduire progressivement l’échange avec le chatbot.</p>
-		
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Pourquoi les deux niveaux sont nécessaires</h3>
-		        <ul>
-		            <li><strong>La grille seule :</strong> elle permet de rédiger de bons messages, mais suppose que l’on sait déjà précisément ce que l’on veut.</li>
-		            <li><strong>La démarche seule :</strong> elle donne de bons réflexes, mais les demandes peuvent rester floues.</li>
-		            <li><strong>Les deux ensemble :</strong> chaque étape de la démarche s’appuie sur un prompt précis construit avec la grille à cinq composantes.</li>
-		        </ul>
-		
-		        <!-- SIX STEPS -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">La démarche en six temps</h3>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>1. Cadrer</strong><p>Je ne sais pas encore bien ce que je veux.</p><hr><strong>Résultat :</strong><br>Un sujet précisé.</div>
-		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>2. Explorer</strong><p>Quelles pistes existent ?</p><hr><strong>Résultat :</strong><br>Une piste retenue.</div>
-		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>3. Planifier</strong><p>Comment organiser le travail ?</p><hr><strong>Résultat :</strong><br>Un plan validé.</div>
-		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>4. Produire</strong><p>Quel est mon prompt complet ?</p><hr><strong>Résultat :</strong><br>Un premier texte.</div>
-		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>5. Affiner</strong><p>Comment améliorer cette réponse ?</p><hr><strong>Résultat :</strong><br>Une version améliorée.</div>
-		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>6. Vérifier</strong><p>Est-ce fiable et rigoureux ?</p><hr><strong>Résultat :</strong><br>Un contenu vérifié.</div>
-		        </div>
-		        <p>Chaque temps livre un résultat qui nourrit le suivant : on passe progressivement d’un sujet flou à un travail vérifié.</p>
-		
-		        <!-- CADRER -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">1. Cadrer : partir de ce que l’on sait, même en désordre</h3>
-		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 12px;">
-		            <strong>Parler librement</strong><p>Dictez vos idées en vrac : l’IA peut vous aider à les organiser.</p>
-		            <em>« Voici mes idées en vrac sur l’IA générative dans l’éducation : organise-les en grands thèmes. »</em>
-		        </div>
-		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 12px;">
-		            <strong>Laisser l’IA vous interroger</strong><p>Invitez-la à poser les questions qui lui manquent.</p>
-		            <em>« Avant de répondre, pose-moi les questions utiles pour bien comprendre mon sujet. »</em>
-		        </div>
-		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-		            <strong>Montrer plutôt que décrire</strong><p>Une capture ou une page scannée peut remplacer de longues explications.</p>
-		            <em>« Voici la capture de cette page : résume le passage surligné. »</em>
-		        </div>
-		        <p><strong>Objectif :</strong> enrichir le contexte du futur prompt.</p>
-		
-		        <!-- EXPLORER PLANIFIER -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">2 et 3. Explorer puis planifier : choisir avant d’agir</h3>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>EXPLORER – Demander des options</strong>
-		                <p>Comparez plusieurs pistes avant de choisir, plutôt que d’accepter la première idée.</p>
-		                <em>« Propose trois problématiques pour mon sujet, avec les avantages et les limites de chacune. »</em>
-		            </div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>PLANIFIER – Demander un plan avant d’agir</strong>
-		                <p>Faites établir le plan, relisez-le et corrigez-le avant de demander sa rédaction.</p>
-		                <em>« Construis un plan en trois parties pour la problématique retenue et attends mon accord. »</em>
-		            </div>
-		        </div>
-		
-		        <!-- PRODUIRE -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">4. Produire : la grille entre en jeu</h3>
-		        <p>Le sujet est cadré, la piste choisie et le plan validé : vous savez maintenant ce que vous voulez demander. Produisez le travail partie par partie, plutôt que de demander la rédaction de toute la recherche en une seule fois.</p>
-		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 20px;">
-		            <strong>Exemple : rédiger l’introduction de la première partie</strong>
-		            <ul>
-		                <li><strong>Rôle :</strong> Tu es un chercheur en lettres.</li>
-		                <li><strong>Contexte :</strong> Ma recherche porte sur l’IA générative dans l’éducation ; voici le plan validé et mes notes.</li>
-		                <li><strong>Tâche :</strong> Rédige l’introduction de la première partie.</li>
-		                <li><strong>Format :</strong> Trois paragraphes, 250 mots environ.</li>
-		                <li><strong>Contrainte :</strong> Registre académique ; signale ce qui est à vérifier ; ne cite aucune référence que je n’ai pas fournie.</li>
-		            </ul>
-		        </div>
-		
-		        <!-- AFFINER -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">5. Affiner : faire progresser la réponse</h3>
-		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 12px;">
-		            <strong>Demander une critique</strong><p>Faites relire le texte avec exigence et demandez des améliorations concrètes.</p>
-		            <em>« Relis ce texte comme un directeur de mémoire exigeant : quelles faiblesses vois-tu, et quelles améliorations proposes-tu ? »</em>
-		        </div>
-		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-		            <strong>Itérer avec patience</strong><p>Corrigez par petites touches : chaque nouvelle demande améliore progressivement le résultat.</p>
-		            <em>« Reformule en registre plus sobre et ajoute un exemple tiré de la littérature. »</em>
-		        </div>
-		        <div style="background: #fce9e4; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
-		            <strong>Attention :</strong> l’IA peut avoir tendance à approuver ce qu’on lui montre. Une suggestion est une piste, pas un verdict : c’est à vous de juger.
-		        </div>
-		
-		        <!-- VERIFIER -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">6. Vérifier : la responsabilité reste la vôtre</h3>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Références</strong><p>Une référence plausible peut être inventée : recherchez-la dans une base fiable.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Citations</strong><p>Comparez chaque citation avec l’œuvre ou l’article original avant de l’utiliser.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Faits et dates</strong><p>Recoupez les informations avec au moins deux sources fiables.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Rigueur et méthode</strong><p>Respectez les normes académiques et signalez l’usage de l’IA selon les règles applicables.</p></div>
-		        </div>
-		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
-		            <strong>Prompt utile :</strong><br>
-		            « Liste les affirmations de ton texte qui nécessitent une vérification, et indique le type de source à consulter. »
-		        </div>
-		
-		        <!-- CAS PRATIQUE -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Cas pratique : du sujet au mémoire vérifié</h3>
-		        <p><strong>Sujet d’exemple :</strong> l’IA générative dans l’éducation.</p>
-		        <ol>
-		            <li><strong>Cadrer :</strong> « Mon sujet : l’IA générative dans l’éducation. Voici mes idées en vrac. Pose-moi les questions utiles avant de commencer. »</li>
-		            <li><strong>Explorer :</strong> « Propose trois problématiques, avec les avantages et les limites de chacune. »</li>
-		            <li><strong>Planifier :</strong> « Construis un plan en trois parties pour la problématique retenue et attends mon accord. »</li>
-		            <li><strong>Produire :</strong> « Tu es un chercheur en lettres. Voici le plan validé : rédige l’introduction en 250 mots, dans un registre académique. »</li>
-		            <li><strong>Affiner :</strong> « Relis ce texte avec exigence : quelles sont ses faiblesses et quelles améliorations proposes-tu ? »</li>
-		            <li><strong>Vérifier :</strong> « Liste les références et les affirmations à vérifier, et indique où les contrôler. »</li>
-		        </ol>
-		
-		        <!-- AVANTAGES -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les avantages de l’ingénierie des requêtes</h3>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Meilleures performances</strong><p>Des requêtes bien conçues donnent des résultats plus précis, pertinents et informatifs.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Moins de biais et de contenus néfastes</strong><p>Le contrôle des consignes et des informations fournies peut réduire certains biais et limiter les contenus inappropriés.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Contrôle et prévisibilité</strong><p>Des réponses plus cohérentes avec les objectifs et les résultats souhaités.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Meilleure expérience utilisateur</strong><p>Des requêtes claires rendent l’interaction plus intuitive et plus satisfaisante.</p></div>
-		        </div>
-		
-		        <!-- BONNES PRATIQUES -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Bonnes pratiques et points de vigilance</h3>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #eaf7ef; padding: 15px; border-radius: 8px;">
-		                <strong style="color: #218c54;">À faire</strong>
-		                <ul>
-		                    <li>Être précis : rôle, contexte, tâche, format et contrainte.</li>
-		                    <li>Fournir le texte ou l’article à traiter.</li>
-		                    <li>Vérifier chaque information dans une source fiable.</li>
-		                    <li>Signaler l’usage de l’IA selon les règles de l’établissement.</li>
-		                </ul>
-		            </div>
-		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;">
-		                <strong style="color: #c0392b;">À éviter</strong>
-		                <ul>
-		                    <li>Les demandes vagues d’un seul mot ou d’une seule phrase.</li>
-		                    <li>Les informations et références jamais vérifiées.</li>
-		                    <li>Le partage de données personnelles ou de textes inédits et confidentiels.</li>
-		                    <li>Le copier-coller sans reformulation ni appropriation du contenu.</li>
-		                </ul>
-		            </div>
-		        </div>
-		
-		        <!-- ATELIER -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Atelier : appliquez les deux niveaux</h3>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>PARTIE A – Réécrire un prompt</strong>
-		                <ul>
-		                    <li>« Parle de ChatGPT. »</li>
-		                    <li>« Résume cet article. »</li>
-		                    <li>« Explique ce code. »</li>
-		                </ul>
-		                <p>Réécrivez chaque prompt avec les cinq composantes : Rôle, Contexte, Tâche, Format et Contrainte. Comparez les réponses.</p>
-		            </div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>PARTIE B – Enchaîner les temps</strong>
-		                <ol>
-		                    <li><strong>Cadrer :</strong> présentez votre sujet et laissez l’IA vous poser des questions.</li>
-		                    <li><strong>Explorer :</strong> demandez trois problématiques avec leurs avantages et limites.</li>
-		                    <li><strong>Planifier :</strong> demandez un plan et attendez votre accord avant de poursuivre.</li>
-		                </ol>
-		            </div>
-		        </div>
-		        <p><strong>Consigne commune :</strong> comparez les réponses obtenues et vérifiez au moins une information.</p>
-		
-		        <!-- CORRECTION -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Exemple de correction de l’atelier</h3>
-		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 20px;">
-		            <strong>« Parle de ChatGPT. » devient :</strong>
-		            <ul>
-		                <li><strong>Rôle :</strong> Tu es enseignant en informatique.</li>
-		                <li><strong>Contexte :</strong> Je prépare un exposé de master sur les chatbots.</li>
-		                <li><strong>Tâche :</strong> Explique comment fonctionne ChatGPT à un public non technique.</li>
-		                <li><strong>Format :</strong> Trois paragraphes, 150 mots environ.</li>
-		                <li><strong>Contrainte :</strong> Ton clair ; indique ce qui est à vérifier.</li>
-		            </ul>
-		        </div>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>« Résume cet article. »</strong><p>Précisez la longueur attendue, le public visé et les idées essentielles à conserver.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>« Explique ce code. »</strong><p>Précisez le langage de programmation, le niveau du public et le degré de détail attendu.</p></div>
-		        </div>
-		
-		        <!-- A RETENIR -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">À retenir</h3>
-		        <div style="background: #203f63; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-		            <ul style="margin: 0; padding-left: 22px;">
-		                <li style="margin-bottom: 12px;">Un bon prompt = Rôle + Contexte + Tâche + Format + Contrainte.</li>
-		                <li style="margin-bottom: 12px;">Une bonne conversation : cadrer, explorer, planifier, produire, affiner et vérifier.</li>
-		                <li style="margin-bottom: 12px;">La grille aide à rédiger chaque message ; la démarche permet de les enchaîner.</li>
-		                <li>Toujours vérifier, adapter et assumer la responsabilité du résultat final.</li>
-		            </ul>
-		        </div>
-		
-		    </div>
-		    </p>
-		</section>
-
-		<section id="section5" style="margin-top: 40px;">
-		    <h2>Section V : Claude et les skills – Prise en main pratique de la version gratuite, puis création de vos premiers skills</h2>
-		    <p>
-		    <div class="cours-ia-container" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2c3e50; line-height: 1.8; max-width: 950px; margin: auto; padding: 20px;">
-		
-		        <!-- INTRODUCTION -->
-		        <div style="margin-bottom: 30px;">
-		            <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Objectifs de la séance</h3>
-		            <ul>
-		                <li>Découvrir l’environnement de travail de Claude et ses principales fonctionnalités.</li>
-		                <li>Apprendre à démarrer une conversation et à joindre des documents.</li>
-		                <li>Comprendre les limites de la version gratuite et les moyens de gérer son utilisation.</li>
-		                <li>Comprendre ce qu’est un skill et le distinguer d’un prompt, d’un connecteur et d’un plug-in.</li>
-		                <li>Créer, importer, tester et améliorer un premier skill adapté à une tâche universitaire.</li>
-		            </ul>
-		        </div>
-		
-		        <!-- PLAN -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Plan de la séance</h3>
-		        <ol>
-		            <li><strong>Partie 1 – Découvrir Claude :</strong> définition, écran d’accueil, menu, démarrage d’une conversation et limites de la version Free.</li>
-		            <li><strong>Partie 2 – Maîtriser les skills :</strong> définition, différence entre skill, connecteur et plug-in, importation et création.</li>
-		            <li><strong>Mise en pratique :</strong> créer un skill, le tester, l’améliorer et respecter les règles de sécurité.</li>
-		        </ol>
-		
-		        <!-- CLAUDE -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Qu’est-ce que Claude ?</h3>
-		        <p><strong>Définition :</strong> Claude est un assistant conversationnel fondé sur un grand modèle de langage (LLM), développé par la société Anthropic. Il traite et produit du texte à partir d’instructions formulées en langage naturel, appelées prompts.</p>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Dialoguer</strong><p>Poser des questions, reformuler, résumer et expliquer des notions.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Analyser</strong><p>Joindre un document PDF, un texte ou une image et en extraire les informations essentielles.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Produire</strong><p>Rédiger des documents, des tableaux et de petites pages ou applications appelées artéfacts.</p></div>
-		        </div>
-		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 30px;">
-		            <strong>Point de vigilance :</strong> Claude peut produire des réponses plausibles, mais cela ne garantit pas leur exactitude. Les faits, les dates, les citations et les références doivent toujours être vérifiés.
-		        </div>
-		
-		        <!-- INTERFACE -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Découvrir l’écran d’accueil de Claude</h3>
-		        <p>L’écran d’accueil permet de démarrer une conversation et de choisir les éléments nécessaires à votre demande.</p>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Forfait</strong><p>Indique l’offre utilisée, par exemple Free, avec ses limites d’utilisation.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Zone de saisie</strong><p>Espace dans lequel vous formulez votre prompt et décrivez la tâche.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Bouton +</strong><p>Permet de joindre un fichier ou une image à la conversation.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Modèle et effort</strong><p>Permet de choisir le modèle et le niveau d’effort de réflexion, selon les options disponibles.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>5. Envoyer</strong><p>Transmet votre demande. Le microphone voisin permet également de dicter un message.</p></div>
-		        </div>
-		
-		        <!-- MENU -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Le menu latéral : où trouver quoi ?</h3>
-		        <div style="overflow-x: auto; margin-bottom: 20px;">
-		            <table style="width: 100%; border-collapse: collapse;">
-		                <thead><tr style="background: #203f63; color: white;"><th style="padding: 10px; text-align: left;">Rubrique</th><th style="padding: 10px; text-align: left;">Utilité</th></tr></thead>
-		                <tbody>
-		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Créer</strong></td><td style="padding: 10px;">Ouvre une nouvelle conversation (raccourci Ctrl + N).</td></tr>
-		                    <tr><td style="padding: 10px;"><strong>Rechercher</strong></td><td style="padding: 10px;">Retrouve une ancienne conversation.</td></tr>
-		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Projets</strong></td><td style="padding: 10px;">Regroupe des fichiers et des consignes réutilisables autour d’un même sujet.</td></tr>
-		                    <tr><td style="padding: 10px;"><strong>Artéfacts</strong></td><td style="padding: 10px;">Permet de retrouver les documents et les pages créés par Claude.</td></tr>
-		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Plug-ins</strong></td><td style="padding: 10px;">Donne accès aux skills et aux connecteurs.</td></tr>
-		                    <tr><td style="padding: 10px;"><strong>Conversations</strong></td><td style="padding: 10px;">Affiche l’historique pour reprendre un travail précédent.</td></tr>
-		                </tbody>
-		            </table>
-		        </div>
-		
-		        <!-- FIVE GESTURES -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Bien démarrer une conversation en cinq gestes</h3>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>1. Ouvrir</strong><p>Cliquez sur « Créer » ou utilisez Ctrl + N pour démarrer un nouveau sujet.</p></div>
-		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>2. Régler</strong><p>Conservez les paramètres par défaut, sauf besoin particulier.</p></div>
-		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>3. Écrire</strong><p>Précisez le rôle, le contexte, la tâche, le format et les contraintes.</p></div>
-		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>4. Joindre</strong><p>Utilisez le bouton + pour ajouter un PDF, un texte ou une image utile.</p></div>
-		            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>5. Itérer</strong><p>Demandez des améliorations, des variantes ou des précisions.</p></div>
-		        </div>
-		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 30px;">
-		            <strong>Exemple de prompt :</strong><br>
-		            « Tu es un assistant pédagogique. Je prépare un exposé de 10 minutes. Voici mon plan en pièce jointe. Propose trois améliorations sous forme de liste, avec un ton clair. »
-		        </div>
-		
-		        <!-- FREE LIMITS -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les limites de la version gratuite : comprendre le réservoir</h3>
-		        <p>L’utilisation de Claude peut être soumise à plusieurs limites. Dans le cours, le terme « réservoir » désigne la capacité d’utilisation disponible avant le renouvellement des limites.</p>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Fenêtre de 5 heures</strong><p>Le compteur démarre avec le premier message et la capacité se renouvelle selon une fenêtre de cinq heures.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Limite hebdomadaire</strong><p>Une autre limite peut s’appliquer et se renouveler à une date propre au compte.</p></div>
-		        </div>
-		        <p>Les plafonds et les modalités varient selon l’offre, le modèle et les conditions du service. Les indications ci-dessous reprennent le tableau présenté dans le support de cours ; elles ne constituent pas une garantie de quotas fixes.</p>
-		        <div style="overflow-x: auto; margin-bottom: 20px;">
-		            <table style="width: 100%; border-collapse: collapse;">
-		                <thead><tr style="background: #203f63; color: white;"><th style="padding: 10px; text-align: left;">Offre</th><th style="padding: 10px; text-align: left;">Minuteurs indiqués dans le support</th><th style="padding: 10px; text-align: left;">Capacité relative indiquée</th></tr></thead>
-		                <tbody>
-		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Free et Pro</strong></td><td style="padding: 10px;">Les deux minuteurs</td><td style="padding: 10px;">Réservoir de base pour Free.</td></tr>
-		                    <tr><td style="padding: 10px;"><strong>Max</strong></td><td style="padding: 10px;">Les deux minuteurs</td><td style="padding: 10px;">Capacité supérieure à Pro selon l’offre.</td></tr>
-		                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Ultra</strong></td><td style="padding: 10px;">Hebdomadaire seulement, selon le support</td><td style="padding: 10px;">Capacité relative plus élevée.</td></tr>
-		                </tbody>
-		            </table>
-		        </div>
-		
-		        <!-- TOKENS -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Tout se mesure en tokens</h3>
-		        <p>Un modèle de langage ne traite pas nécessairement le texte mot par mot. Il le découpe en unités appelées <strong>tokens</strong>. Un token peut correspondre à un mot, à une partie de mot ou à un signe de ponctuation.</p>
-		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-		            <strong>Exemple illustratif :</strong>
-		            <p>La phrase anglaise « Claude reads your project, writes the code » peut être découpée en plusieurs tokens. Le nombre de tokens dépend de la langue, des mots utilisés et du tokenizer du modèle.</p>
-		            <p>À longueur comparable, un texte en arabe peut nécessiter davantage de tokens qu’un texte en anglais. Le rapport exact varie : il ne faut donc pas considérer une conversion fixe comme une règle universelle.</p>
-		        </div>
-		
-		        <!-- CONSUMPTION -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Ce qui consomme le plus rapidement le réservoir</h3>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;"><strong>Réflexion plus profonde</strong><p>Un effort de réflexion élevé peut mobiliser davantage de ressources.</p></div>
-		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;"><strong>Modèle plus puissant</strong><p>Certains modèles ou modes avancés peuvent consommer davantage.</p></div>
-		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;"><strong>Outils et connecteurs</strong><p>L’utilisation de fonctionnalités supplémentaires peut augmenter la consommation.</p></div>
-		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;"><strong>Conversation très longue</strong><p>Un historique volumineux et de nombreux fichiers peuvent demander plus de ressources.</p></div>
-		        </div>
-		        <p>Une question courte et bien ciblée est généralement plus économique qu’une longue série de demandes répétitives.</p>
-		
-		        <!-- SIX REFLEXES -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Six réflexes pour économiser son réservoir</h3>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Planifier d’abord</strong><p>Définissez votre objectif avant de commencer à écrire.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Regrouper</strong><p>Posez plusieurs questions liées dans un même message bien structuré.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Utiliser un Project</strong><p>Regroupez les fichiers et consignes d’un même travail pour les réutiliser.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Garder un modèle adapté</strong><p>Évitez les modèles ou niveaux d’effort avancés lorsqu’ils ne sont pas nécessaires.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>5. Un sujet, un chat</strong><p>Ouvrez une nouvelle conversation pour un nouveau sujet afin de garder le contexte clair.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>6. Savoir attendre</strong><p>Si une limite est atteinte, consultez le moment de renouvellement indiqué par votre compte.</p></div>
-		        </div>
-		
-		        <!-- SKILLS INTRO -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 40px; margin-bottom: 20px; font-size: 1.4em;">Partie 2 : les skills dans Claude</h3>
-		        <div style="background: #203f63; color: white; padding: 18px; border-radius: 8px; margin-bottom: 25px;">
-		            <strong>Idée centrale :</strong> enregistrer ses meilleures méthodes de travail pour pouvoir les réutiliser facilement, sans devoir reformuler toutes les consignes à chaque fois.
-		        </div>
-		
-		        <!-- SKILL DEFINITION -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Qu’est-ce qu’un skill ?</h3>
-		        <p><strong>Définition :</strong> un skill est un ensemble d’instructions enregistrées qui décrit une méthode pour réaliser une tâche précise. Claude peut le mobiliser lorsque la demande correspond à son objectif.</p>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong style="color: #c0392b;">Un prompt</strong>
-		                <ul><li>Une demande ponctuelle.</li><li>À reformuler à chaque utilisation.</li><li>Reste liée à la conversation en cours.</li></ul>
-		            </div>
-		            <div style="background: #eaf7ef; padding: 15px; border-radius: 8px;">
-		                <strong style="color: #218c54;">Un skill</strong>
-		                <ul><li>Une méthode enregistrée.</li><li>Réutilisable dans différentes conversations.</li><li>Chargée lorsque la tâche correspond à sa description.</li></ul>
-		            </div>
-		        </div>
-		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
-		            <strong>Analogie :</strong> le prompt est une consigne orale donnée ponctuellement ; le skill est une fiche de procédure que Claude consulte pour appliquer une méthode de travail.
-		        </div>
-		
-		        <!-- DIFFERENCE -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Skill, connecteur et plug-in : quelle différence ?</h3>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Skill – « la recette »</strong><p>Des instructions qui expliquent comment réaliser une tâche : résumer un article, préparer une fiche de lecture ou mettre en forme un devoir.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Connecteur – « la porte »</strong><p>Un accès à une application ou à un service externe, par exemple un espace de stockage, une messagerie ou un calendrier.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Plug-in – « la boîte »</strong><p>Un ensemble installable pouvant regrouper des skills et des connecteurs.</p></div>
-		        </div>
-		        <p><strong>Dans cette séance :</strong> nous nous concentrons principalement sur les skills et leur création.</p>
-		
-		        <!-- PLUGINS PAGE -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Découvrir la page Plug-ins</h3>
-		        <ol>
-		            <li><strong>Filtrer :</strong> afficher tous les éléments, uniquement les connecteurs ou uniquement les skills.</li>
-		            <li><strong>Ajouter :</strong> accéder aux options d’importation, de création ou de connexion.</li>
-		            <li><strong>Choisir une action :</strong> importer un plug-in, ajouter un connecteur personnalisé, créer un plug-in, créer avec Claude ou consulter une marketplace selon les options disponibles.</li>
-		        </ol>
-		
-		        <!-- THREE METHODS -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Trois façons d’obtenir un skill</h3>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Utiliser un skill existant</strong><p>Certains skills peuvent être déjà inclus, notamment pour travailler avec des fichiers Word, Excel, PowerPoint ou PDF, selon les fonctionnalités disponibles.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Importer un skill</strong><p>Ajouter un fichier provenant d’une source de confiance, par exemple au format .skill, .zip ou .md selon l’interface.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Créer un skill</strong><p>Le créer manuellement, demander à Claude de le construire ou partir d’une conversation déjà réussie.</p></div>
-		        </div>
-		
-		        <!-- MANUAL CREATION -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Créer un skill à la main</h3>
-		        <p>La création manuelle consiste à définir le nom du skill, sa description et les instructions contenues dans le fichier <strong>SKILL.md</strong>.</p>
-		        <ol>
-		            <li><strong>Nom :</strong> choisissez un nom court, en minuscules, avec des tirets, par exemple <code>resume-article</code>.</li>
-		            <li><strong>Description :</strong> expliquez clairement la tâche réalisée et les situations dans lesquelles Claude doit utiliser le skill.</li>
-		            <li><strong>SKILL.md :</strong> rédigez les instructions en langage simple, avec les étapes, le format de sortie et les règles à respecter.</li>
-		            <li><strong>Enregistrement :</strong> relisez le contenu et enregistrez la version pour valider le skill.</li>
-		        </ol>
-		
-		        <!-- TEMPLATE -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Modèle de fichier SKILL.md prêt à adapter</h3>
-		        <p>Voici un exemple de skill destiné à résumer un article universitaire. Il illustre la structure générale d’un fichier de consignes.</p>
-		        <pre style="white-space: pre-wrap; background: #203f63; color: white; padding: 18px; border-radius: 8px; overflow-x: auto;">---
-		name: resume-article
-		description: Résume un article universitaire. À utiliser quand l'utilisateur fournit un article en PDF ou Word.
-		---
-		
-		# Entrée
-		Un article en PDF ou Word. S'il manque, le demander.
-		
-		# Étapes
-		1. Repérer la thèse de l'auteur.
-		2. Identifier la méthode utilisée.
-		3. Relever les principaux résultats et les limites.
-		
-		# Format
-		- Un paragraphe de 200 mots maximum.
-		- Présenter les éléments dans l'ordre : thèse, méthode, résultats, limites.
-		- Ajouter une ligne « Mots-clés : » suivie de cinq mots-clés.
-		- Répondre dans la langue de l'article.
-		
-		# Règle
-		Ne rien inventer. Signaler les informations absentes ou incertaines.</pre>
-		        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-top: 15px; margin-bottom: 30px;">
-		            <strong>À retenir :</strong> le nom permet d’identifier le skill ; la description indique quand l’utiliser ; le fichier SKILL.md explique précisément comment travailler et quel résultat produire.
-		        </div>
-		
-		        <!-- CREATE WITH CLAUDE -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Créer un skill avec Claude, pas à pas</h3>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Ouvrir</strong><p>Plug-ins › Ajouter › Créer avec Claude, selon l’interface.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Décrire</strong><p>Expliquez la tâche répétitive que vous souhaitez automatiser ou standardiser.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Répondre</strong><p>Claude peut poser des questions pour préciser le fonctionnement souhaité.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Relire</strong><p>Examinez les instructions proposées et corrigez-les si nécessaire.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>5. Enregistrer</strong><p>Validez et enregistrez le skill après vérification.</p></div>
-		        </div>
-		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 30px;">
-		            <strong>Exemple de demande :</strong><br>
-		            « Aide-moi à créer un skill pour résumer des articles universitaires. Pose-moi d’abord les questions nécessaires afin de définir le format, les étapes et les règles à respecter. »
-		        </div>
-		
-		        <!-- FROM CONVERSATION -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Créer un skill à partir d’une conversation réussie</h3>
-		        <p>Il est possible de transformer une méthode construite progressivement dans une conversation en un skill réutilisable.</p>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Travailler</strong><p>Commencez par une demande réelle, puis corrigez et ajustez le résultat.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Valider</strong><p>Continuez jusqu’à obtenir une méthode et un format qui vous conviennent.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Demander</strong><p>Demandez à Claude de transformer la méthode validée en skill.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Ajouter</strong><p>Relisez le fichier produit, puis ajoutez-le à vos skills.</p></div>
-		        </div>
-		
-		        <!-- END PROMPT -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Le prompt de fin de conversation</h3>
-		        <p>À la fin d’une conversation qui a permis de construire une bonne méthode, utilisez une demande explicite pour en extraire les consignes finales.</p>
-		        <div style="background: #203f63; color: white; padding: 18px; border-radius: 8px; margin-bottom: 20px;">
-		            <strong>À copier à la fin de la conversation :</strong>
-		            <p>« Prends en compte tout le contenu de cette conversation, y compris mes corrections et mes modifications. Dégage la méthode finale que nous avons validée et rédige-la sous forme de skill (fichier SKILL.md) : un nom court, une description précisant quand l’utiliser, les étapes, le format de sortie et les règles. Pose-moi les questions nécessaires avant de finaliser. »</p>
-		        </div>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Avant d’enregistrer</strong><ul><li>Vérifier le nom et la description.</li><li>S’assurer que les corrections figurent dans les règles.</li><li>Éviter d’intégrer des données personnelles ou confidentielles.</li></ul></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Ajouter dans Claude</strong><ul><li>Ouvrir Plug-ins puis Ajouter.</li><li>Créer un plug-in ou importer le fichier selon le parcours disponible.</li><li>Relire les instructions avant validation.</li></ul></div>
-		        </div>
-		
-		        <!-- IMPORT -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Importer un skill pas à pas</h3>
-		        <ol>
-		            <li><strong>Accéder à l’importation :</strong> ouvrez Plug-ins › Ajouter › Importer un plug-in ou l’option d’importation de skill disponible.</li>
-		            <li><strong>Déposer le fichier :</strong> sélectionnez ou faites glisser le fichier accepté (.skill, .zip ou .md, selon l’interface).</li>
-		            <li><strong>Vérifier son contenu :</strong> assurez-vous que le fichier contient les instructions attendues et que le SKILL.md se trouve à l’emplacement requis par le format.</li>
-		            <li><strong>Importer :</strong> lancez l’importation et vérifiez que le skill apparaît dans votre espace.</li>
-		            <li><strong>Tester :</strong> effectuez une petite demande pour confirmer que le skill fonctionne comme prévu.</li>
-		        </ol>
-		        <div style="background: #fce9e4; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
-		            <strong>Sécurité :</strong> n’importez que des fichiers provenant de sources fiables. Un fichier de skill contient des instructions qui peuvent influencer les réponses de l’assistant.
-		        </div>
-		
-		        <!-- TEST AND IMPROVE -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Tester et améliorer votre skill</h3>
-		        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Tester</strong><p>Utilisez un petit exemple réel et représentatif.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Comparer</strong><p>Comparez le résultat obtenu avec celui que vous attendiez.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Ajuster</strong><p>Demandez à Claude de modifier les instructions pour corriger les écarts.</p></div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Enregistrer</strong><p>Sauvegardez la nouvelle version et recommencez le test si nécessaire.</p></div>
-		        </div>
-		        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 30px;">
-		            <strong>Exemple de demande d’ajustement :</strong><br>
-		            « Mets à jour le skill resume-article : les résumés doivent désormais se terminer par une question de discussion. »
-		        </div>
-		
-		        <!-- GOOD PRACTICES -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Bonnes pratiques et sécurité</h3>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #eaf7ef; padding: 15px; border-radius: 8px;">
-		                <strong style="color: #218c54;">À faire</strong>
-		                <ul>
-		                    <li>Lire le fichier SKILL.md avant l’importation.</li>
-		                    <li>Créer un skill pour une tâche précise.</li>
-		                    <li>Rédiger une description claire et utile.</li>
-		                    <li>Tester le skill sur un exemple concret.</li>
-		                    <li>Enregistrer les versions et les mises à jour.</li>
-		                </ul>
-		            </div>
-		            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;">
-		                <strong style="color: #c0392b;">À éviter</strong>
-		                <ul>
-		                    <li>Importer un plug-in ou un skill de source inconnue.</li>
-		                    <li>Inscrire des mots de passe ou des données personnelles.</li>
-		                    <li>Créer un skill « fourre-tout » qui tente de tout faire.</li>
-		                    <li>Faire confiance au résultat sans le relire.</li>
-		                    <li>Oublier de mettre à jour les instructions.</li>
-		                </ul>
-		            </div>
-		        </div>
-		
-		        <!-- WORKSHOP -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Atelier : créer votre premier skill en 15 minutes</h3>
-		        <p>Choisissez une tâche universitaire répétitive que vous réalisez régulièrement. L’objectif est de transformer votre manière de travailler en une procédure réutilisable.</p>
-		        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>Les cinq étapes de l’atelier</strong>
-		                <ol>
-		                    <li><strong>Choisir :</strong> identifiez une tâche répétitive.</li>
-		                    <li><strong>Créer :</strong> utilisez la création avec Claude ou une conversation réussie.</li>
-		                    <li><strong>Répondre :</strong> précisez les consignes en répondant aux questions de Claude.</li>
-		                    <li><strong>Enregistrer :</strong> relisez et enregistrez le skill.</li>
-		                    <li><strong>Tester :</strong> essayez-le sur un nouveau document, avec puis sans le skill.</li>
-		                </ol>
-		            </div>
-		            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
-		                <strong>Idées de skills pour les étudiants</strong>
-		                <ul>
-		                    <li>Résumer un article scientifique.</li>
-		                    <li>Reformuler un texte en registre académique.</li>
-		                    <li>Préparer une fiche de lecture.</li>
-		                    <li>Relire et corriger un devoir.</li>
-		                    <li>Transformer des notes en plan structuré.</li>
-		                </ul>
-		            </div>
-		        </div>
-		        <p><strong>Consigne :</strong> choisissez une tâche, créez votre skill, puis vérifiez si le résultat est conforme à vos attentes. Notez une amélioration à apporter.</p>
-		
-		        <!-- TAKEAWAYS -->
-		        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">À retenir</h3>
-		        <div style="background: #203f63; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-		            <ul style="margin: 0; padding-left: 22px;">
-		                <li style="margin-bottom: 12px;">La version gratuite de Claude comporte des limites d’utilisation : il faut planifier et optimiser ses demandes.</li>
-		                <li style="margin-bottom: 12px;">Un skill est une méthode enregistrée, réutilisable pour une tâche précise.</li>
-		                <li style="margin-bottom: 12px;">Le moyen le plus simple de créer un skill peut être de transformer une conversation réussie en instructions réutilisables.</li>
-		                <li>Importer uniquement des skills de confiance, les tester et vérifier leurs résultats avant de les utiliser dans un travail universitaire.</li>
-		            </ul>
-		        </div>
-		
-		    </div>
-		    </p>
-		</section>
+	</section>
+	
+	<section id="section4" style="margin-top: 40px;">
+	    <h2>Section IV : L’ingénierie des requêtes (Prompt Engineering) : écrire de bons prompts et conduire la conversation avec un chatbot dans un travail de recherche</h2>
+	    <p>
+	    <div class="cours-ia-container" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2c3e50; line-height: 1.8; max-width: 950px; margin: auto; padding: 20px;">
+	
+	        <!-- INTRODUCTION -->
+	        <div style="margin-bottom: 30px;">
+	            <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Objectifs de la séance</h3>
+	            <ul>
+	                <li>Comprendre ce qu’est un prompt et ce que fait (ou ne fait pas) un chatbot.</li>
+	                <li>Structurer un prompt précis grâce à une grille à cinq composantes.</li>
+	                <li>Conduire une conversation en six temps, du sujet flou au résultat vérifié.</li>
+	                <li>Pratiquer ces méthodes sur des demandes typiques d’un travail de master.</li>
+	            </ul>
+	        </div>
+	
+	        <!-- PLAN -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Plan de la séance</h3>
+	        <ol>
+	            <li><strong>Fondamentaux :</strong> prompt, types de prompts et limites d’un chatbot.</li>
+	            <li><strong>Niveau 1 – Le prompt :</strong> la grille à cinq composantes, du prompt vague au prompt structuré.</li>
+	            <li><strong>Niveau 2 – La conversation :</strong> une démarche en six temps : cadrer, explorer, planifier, produire, affiner et vérifier.</li>
+	            <li><strong>Pratique :</strong> cas du mémoire, bonnes pratiques et atelier.</li>
+	        </ol>
+	
+	        <!-- POURQUOI APPRENDRE -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Pourquoi apprendre à parler à une IA ?</h3>
+	        <ul>
+	            <li>L’IA répond à partir des instructions et des informations qu’on lui fournit.</li>
+	            <li>Formuler un bon prompt revient à penser et à s’exprimer avec précision.</li>
+	            <li>L’ingénierie des requêtes permet d’améliorer la pertinence et la qualité des réponses.</li>
+	        </ul>
+	        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+	            <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #c0392b;">
+	                <strong style="color: #c0392b;">❌ Prompt vague</strong><br>
+	                « Parle de l’intelligence artificielle. »
+	                <p>Réponse générale, sans angle, longueur ni niveau de détail définis.</p>
+	            </div>
+	            <div style="background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; border-top: 4px solid #27ae60;">
+	                <strong style="color: #27ae60;">✅ Prompt précis</strong><br>
+	                « Explique en 100 mots la différence entre apprentissage supervisé et non supervisé, avec un exemple. »
+	                <p>Réponse ciblée : objet, longueur et angle sont définis.</p>
+	            </div>
+	        </div>
+	
+	        <!-- DEFINITION -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Qu’est-ce que l’ingénierie des requêtes ?</h3>
+	        <p><strong>Définition :</strong><br>
+	        L’ingénierie des requêtes est l’art de concevoir des instructions claires et efficaces pour guider un modèle d’IA.</p>
+	        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px;">
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Guider</strong><br>Le modèle vers une réponse utile.</div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Réduire</strong><br>L’ambiguïté de la demande.</div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Structurer</strong><br>Sa propre réflexion et le travail demandé.</div>
+	        </div>
+	        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+	            <strong>Exemple :</strong><br>
+	            « Décris en 200 mots comment l’IA peut améliorer le diagnostic médical. »
+	        </div>
+	
+	        <!-- LIMITES CHATBOT -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Ce qu’un chatbot fait, et ne fait pas</h3>
+	        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px;">
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>Il prédit</strong><p>Il génère le texte le plus probable ; il ne « comprend » pas comme un être humain.</p>
+	            </div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>Il peut se tromper</strong><p>Des faits, des dates ou des références bibliographiques peuvent être inventés : ce sont les hallucinations.</p>
+	            </div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>Il dépend du prompt</strong><p>Plus vous fournissez de contexte et d’extraits pertinents, plus la réponse peut être adaptée.</p>
+	            </div>
+	        </div>
+	        <div style="background: #203f63; color: white; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+	            <strong>Règle de base :</strong> toute information, date ou référence doit être vérifiée dans une source fiable.
+	        </div>
+	
+	        <!-- DEFINITION PROMPT -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 10px; margin-bottom: 20px; font-size: 1.4em;">Qu’est-ce qu’un « prompt » ?</h3>
+	        <p><strong>Définition :</strong> un prompt est l’instruction ou la question donnée à un modèle d’IA pour générer une réponse. Plus il est clair et précis, meilleure est la réponse.</p>
+	        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>Question simple</strong><p>Demande directe.</p><em>« Qu’est-ce qu’un réseau de neurones ? »</em>
+	            </div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>Instruction</strong><p>Consigne spécifique sur un texte.</p><em>« Reformule ce paragraphe dans un registre académique. »</em>
+	            </div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>Texte à compléter ou à transformer</strong><p>L’IA continue ou modifie le texte fourni.</p><em>« Complète cette explication du cloud par un exemple concret. »</em>
+	            </div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>Exemple guidé</strong><p>Un ou plusieurs exemples sont fournis avant la réponse.</p><em>« Voici deux définitions courtes (IA, données). Définis de même le deep learning. »</em>
+	            </div>
+	        </div>
+	
+	        <!-- TYPES DE PROMPTS -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les principaux types de prompts</h3>
+	        <div style="overflow-x: auto; margin-bottom: 20px;">
+	            <table style="width: 100%; border-collapse: collapse;">
+	                <thead><tr style="background: #203f63; color: white;">
+	                    <th style="padding: 10px; text-align: left;">Type</th><th style="padding: 10px; text-align: left;">Principe</th><th style="padding: 10px; text-align: left;">Exemple</th>
+	                </tr></thead>
+	                <tbody>
+	                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Zero-shot</strong></td><td style="padding: 10px;">Aucune indication ni exemple.</td><td style="padding: 10px;">« Résume ce texte sur l’IA. »</td></tr>
+	                    <tr><td style="padding: 10px;"><strong>Few-shot</strong></td><td style="padding: 10px;">Fournir un exemple de ce qu’on attend.</td><td style="padding: 10px;">« “Python → langage”, “Chrome → navigateur”. Classe maintenant “TensorFlow”. »</td></tr>
+	                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Role prompting</strong></td><td style="padding: 10px;">Donner un rôle à l’IA.</td><td style="padding: 10px;">« Tu es ingénieur en IA : explique ce qu’est un modèle de langage à un débutant. »</td></tr>
+	                    <tr><td style="padding: 10px;"><strong>Chain-of-thought</strong></td><td style="padding: 10px;">Demander une explication structurée, étape par étape.</td><td style="padding: 10px;">« Explique les principales étapes par lesquelles un chatbot génère une réponse. »</td></tr>
+	                    <tr style="background: #f1f2f6;"><td style="padding: 10px;"><strong>Iterative prompting</strong></td><td style="padding: 10px;">Ajuster la requête après une première réponse.</td><td style="padding: 10px;">« Reformule ta réponse précédente avec des mots plus simples. »</td></tr>
+	                </tbody>
+	            </table>
+	        </div>
+	        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+	            Ces techniques sont les briques de base : le niveau 2 les assemble dans une démarche de travail.
+	        </div>
+	
+	        <!-- NIVEAU 1 -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Niveau 1 : les cinq composantes d’un bon prompt</h3>
+	        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px;">
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>1. Rôle</strong><p>Indiquer le rôle attendu de l’IA.</p><em>« Tu es un chercheur en lettres. »</em></div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>2. Contexte</strong><p>Situer la tâche.</p><em>« Je prépare une recherche sur l’IA générative. »</em></div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>3. Tâche</strong><p>Dire ce qu’il faut faire.</p><em>« Résume l’article suivant. »</em></div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>4. Format</strong><p>Spécifier la forme du résultat.</p><em>« Un paragraphe de 100 mots, puis trois mots-clés. »</em></div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>5. Contrainte</strong><p>Préciser le style et les limites.</p><em>« Registre académique, sans jargon technique. »</em></div>
+	        </div>
+	        <p><strong>Élément facultatif :</strong> ajouter un exemple de sortie permet de clarifier davantage le format et le style attendus.</p>
+	
+	        <!-- PROMPT STRUCTURE -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Du prompt vague au prompt structuré</h3>
+	        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 15px; margin-bottom: 20px;">
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong style="color: #c0392b;">Avant</strong>
+	                <p><em>« Parle de l’intelligence artificielle. »</em></p>
+	                <p>Réponse générale : l’IA choisit seule l’angle, la longueur et le niveau.</p>
+	            </div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong style="color: #27ae60;">Après : prompt structuré</strong>
+	                <ul>
+	                    <li><strong>Rôle :</strong> Tu es un enseignant en informatique.</li>
+	                    <li><strong>Contexte :</strong> Je prépare un exposé de master sur l’IA générative.</li>
+	                    <li><strong>Tâche :</strong> Explique comment fonctionne un modèle de langage.</li>
+	                    <li><strong>Format :</strong> Deux paragraphes, 200 mots environ.</li>
+	                    <li><strong>Contrainte :</strong> Registre académique, sans jargon technique.</li>
+	                </ul>
+	            </div>
+	        </div>
+	
+	        <!-- NIVEAU 2 -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Un bon prompt ne suffit pas : conduire la conversation</h3>
+	        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>Niveau 1 – Rédiger la question</strong>
+	                <p>Une seule demande.</p>
+	                <p><strong>Question :</strong> Comment bien formuler mon message ?</p>
+	                <p><strong>Outil :</strong> la grille Rôle, Contexte, Tâche, Format, Contrainte.</p>
+	            </div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>Niveau 2 – Mener l’entretien</strong>
+	                <p>Une suite de demandes cohérentes.</p>
+	                <p><strong>Question :</strong> Comment enchaîner mes messages jusqu’au résultat ?</p>
+	                <p><strong>Outil :</strong> la démarche en six temps.</p>
+	            </div>
+	        </div>
+	        <p><strong>À retenir :</strong> un bon chercheur sait formuler une question précise et conduire progressivement l’échange avec le chatbot.</p>
+	
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Pourquoi les deux niveaux sont nécessaires</h3>
+	        <ul>
+	            <li><strong>La grille seule :</strong> elle permet de rédiger de bons messages, mais suppose que l’on sait déjà précisément ce que l’on veut.</li>
+	            <li><strong>La démarche seule :</strong> elle donne de bons réflexes, mais les demandes peuvent rester floues.</li>
+	            <li><strong>Les deux ensemble :</strong> chaque étape de la démarche s’appuie sur un prompt précis construit avec la grille à cinq composantes.</li>
+	        </ul>
+	
+	        <!-- SIX STEPS -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">La démarche en six temps</h3>
+	        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 20px;">
+	            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>1. Cadrer</strong><p>Je ne sais pas encore bien ce que je veux.</p><hr><strong>Résultat :</strong><br>Un sujet précisé.</div>
+	            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>2. Explorer</strong><p>Quelles pistes existent ?</p><hr><strong>Résultat :</strong><br>Une piste retenue.</div>
+	            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>3. Planifier</strong><p>Comment organiser le travail ?</p><hr><strong>Résultat :</strong><br>Un plan validé.</div>
+	            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>4. Produire</strong><p>Quel est mon prompt complet ?</p><hr><strong>Résultat :</strong><br>Un premier texte.</div>
+	            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>5. Affiner</strong><p>Comment améliorer cette réponse ?</p><hr><strong>Résultat :</strong><br>Une version améliorée.</div>
+	            <div style="background: #f1f2f6; padding: 12px; border-radius: 8px;"><strong>6. Vérifier</strong><p>Est-ce fiable et rigoureux ?</p><hr><strong>Résultat :</strong><br>Un contenu vérifié.</div>
+	        </div>
+	        <p>Chaque temps livre un résultat qui nourrit le suivant : on passe progressivement d’un sujet flou à un travail vérifié.</p>
+	
+	        <!-- CADRER -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">1. Cadrer : partir de ce que l’on sait, même en désordre</h3>
+	        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 12px;">
+	            <strong>Parler librement</strong><p>Dictez vos idées en vrac : l’IA peut vous aider à les organiser.</p>
+	            <em>« Voici mes idées en vrac sur l’IA générative dans l’éducation : organise-les en grands thèmes. »</em>
+	        </div>
+	        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 12px;">
+	            <strong>Laisser l’IA vous interroger</strong><p>Invitez-la à poser les questions qui lui manquent.</p>
+	            <em>« Avant de répondre, pose-moi les questions utiles pour bien comprendre mon sujet. »</em>
+	        </div>
+	        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+	            <strong>Montrer plutôt que décrire</strong><p>Une capture ou une page scannée peut remplacer de longues explications.</p>
+	            <em>« Voici la capture de cette page : résume le passage surligné. »</em>
+	        </div>
+	        <p><strong>Objectif :</strong> enrichir le contexte du futur prompt.</p>
+	
+	        <!-- EXPLORER PLANIFIER -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">2 et 3. Explorer puis planifier : choisir avant d’agir</h3>
+	        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>EXPLORER – Demander des options</strong>
+	                <p>Comparez plusieurs pistes avant de choisir, plutôt que d’accepter la première idée.</p>
+	                <em>« Propose trois problématiques pour mon sujet, avec les avantages et les limites de chacune. »</em>
+	            </div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>PLANIFIER – Demander un plan avant d’agir</strong>
+	                <p>Faites établir le plan, relisez-le et corrigez-le avant de demander sa rédaction.</p>
+	                <em>« Construis un plan en trois parties pour la problématique retenue et attends mon accord. »</em>
+	            </div>
+	        </div>
+	
+	        <!-- PRODUIRE -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">4. Produire : la grille entre en jeu</h3>
+	        <p>Le sujet est cadré, la piste choisie et le plan validé : vous savez maintenant ce que vous voulez demander. Produisez le travail partie par partie, plutôt que de demander la rédaction de toute la recherche en une seule fois.</p>
+	        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 20px;">
+	            <strong>Exemple : rédiger l’introduction de la première partie</strong>
+	            <ul>
+	                <li><strong>Rôle :</strong> Tu es un chercheur en lettres.</li>
+	                <li><strong>Contexte :</strong> Ma recherche porte sur l’IA générative dans l’éducation ; voici le plan validé et mes notes.</li>
+	                <li><strong>Tâche :</strong> Rédige l’introduction de la première partie.</li>
+	                <li><strong>Format :</strong> Trois paragraphes, 250 mots environ.</li>
+	                <li><strong>Contrainte :</strong> Registre académique ; signale ce qui est à vérifier ; ne cite aucune référence que je n’ai pas fournie.</li>
+	            </ul>
+	        </div>
+	
+	        <!-- AFFINER -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">5. Affiner : faire progresser la réponse</h3>
+	        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 12px;">
+	            <strong>Demander une critique</strong><p>Faites relire le texte avec exigence et demandez des améliorations concrètes.</p>
+	            <em>« Relis ce texte comme un directeur de mémoire exigeant : quelles faiblesses vois-tu, et quelles améliorations proposes-tu ? »</em>
+	        </div>
+	        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+	            <strong>Itérer avec patience</strong><p>Corrigez par petites touches : chaque nouvelle demande améliore progressivement le résultat.</p>
+	            <em>« Reformule en registre plus sobre et ajoute un exemple tiré de la littérature. »</em>
+	        </div>
+	        <div style="background: #fce9e4; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+	            <strong>Attention :</strong> l’IA peut avoir tendance à approuver ce qu’on lui montre. Une suggestion est une piste, pas un verdict : c’est à vous de juger.
+	        </div>
+	
+	        <!-- VERIFIER -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">6. Vérifier : la responsabilité reste la vôtre</h3>
+	        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Références</strong><p>Une référence plausible peut être inventée : recherchez-la dans une base fiable.</p></div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Citations</strong><p>Comparez chaque citation avec l’œuvre ou l’article original avant de l’utiliser.</p></div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Faits et dates</strong><p>Recoupez les informations avec au moins deux sources fiables.</p></div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Rigueur et méthode</strong><p>Respectez les normes académiques et signalez l’usage de l’IA selon les règles applicables.</p></div>
+	        </div>
+	        <div style="background: #f1f2f6; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+	            <strong>Prompt utile :</strong><br>
+	            « Liste les affirmations de ton texte qui nécessitent une vérification, et indique le type de source à consulter. »
+	        </div>
+	
+	        <!-- CAS PRATIQUE -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Cas pratique : du sujet au mémoire vérifié</h3>
+	        <p><strong>Sujet d’exemple :</strong> l’IA générative dans l’éducation.</p>
+	        <ol>
+	            <li><strong>Cadrer :</strong> « Mon sujet : l’IA générative dans l’éducation. Voici mes idées en vrac. Pose-moi les questions utiles avant de commencer. »</li>
+	            <li><strong>Explorer :</strong> « Propose trois problématiques, avec les avantages et les limites de chacune. »</li>
+	            <li><strong>Planifier :</strong> « Construis un plan en trois parties pour la problématique retenue et attends mon accord. »</li>
+	            <li><strong>Produire :</strong> « Tu es un chercheur en lettres. Voici le plan validé : rédige l’introduction en 250 mots, dans un registre académique. »</li>
+	            <li><strong>Affiner :</strong> « Relis ce texte avec exigence : quelles sont ses faiblesses et quelles améliorations proposes-tu ? »</li>
+	            <li><strong>Vérifier :</strong> « Liste les références et les affirmations à vérifier, et indique où les contrôler. »</li>
+	        </ol>
+	
+	        <!-- AVANTAGES -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Les avantages de l’ingénierie des requêtes</h3>
+	        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Meilleures performances</strong><p>Des requêtes bien conçues donnent des résultats plus précis, pertinents et informatifs.</p></div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Moins de biais et de contenus néfastes</strong><p>Le contrôle des consignes et des informations fournies peut réduire certains biais et limiter les contenus inappropriés.</p></div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Contrôle et prévisibilité</strong><p>Des réponses plus cohérentes avec les objectifs et les résultats souhaités.</p></div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>Meilleure expérience utilisateur</strong><p>Des requêtes claires rendent l’interaction plus intuitive et plus satisfaisante.</p></div>
+	        </div>
+	
+	        <!-- BONNES PRATIQUES -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Bonnes pratiques et points de vigilance</h3>
+	        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+	            <div style="background: #eaf7ef; padding: 15px; border-radius: 8px;">
+	                <strong style="color: #218c54;">À faire</strong>
+	                <ul>
+	                    <li>Être précis : rôle, contexte, tâche, format et contrainte.</li>
+	                    <li>Fournir le texte ou l’article à traiter.</li>
+	                    <li>Vérifier chaque information dans une source fiable.</li>
+	                    <li>Signaler l’usage de l’IA selon les règles de l’établissement.</li>
+	                </ul>
+	            </div>
+	            <div style="background: #fce9e4; padding: 15px; border-radius: 8px;">
+	                <strong style="color: #c0392b;">À éviter</strong>
+	                <ul>
+	                    <li>Les demandes vagues d’un seul mot ou d’une seule phrase.</li>
+	                    <li>Les informations et références jamais vérifiées.</li>
+	                    <li>Le partage de données personnelles ou de textes inédits et confidentiels.</li>
+	                    <li>Le copier-coller sans reformulation ni appropriation du contenu.</li>
+	                </ul>
+	            </div>
+	        </div>
+	
+	        <!-- ATELIER -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Atelier : appliquez les deux niveaux</h3>
+	        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>PARTIE A – Réécrire un prompt</strong>
+	                <ul>
+	                    <li>« Parle de ChatGPT. »</li>
+	                    <li>« Résume cet article. »</li>
+	                    <li>« Explique ce code. »</li>
+	                </ul>
+	                <p>Réécrivez chaque prompt avec les cinq composantes : Rôle, Contexte, Tâche, Format et Contrainte. Comparez les réponses.</p>
+	            </div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;">
+	                <strong>PARTIE B – Enchaîner les temps</strong>
+	                <ol>
+	                    <li><strong>Cadrer :</strong> présentez votre sujet et laissez l’IA vous poser des questions.</li>
+	                    <li><strong>Explorer :</strong> demandez trois problématiques avec leurs avantages et limites.</li>
+	                    <li><strong>Planifier :</strong> demandez un plan et attendez votre accord avant de poursuivre.</li>
+	                </ol>
+	            </div>
+	        </div>
+	        <p><strong>Consigne commune :</strong> comparez les réponses obtenues et vérifiez au moins une information.</p>
+	
+	        <!-- CORRECTION -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">Exemple de correction de l’atelier</h3>
+	        <div style="background: #fff9db; padding: 15px; border-radius: 8px; border-left: 5px solid #fab005; margin-bottom: 20px;">
+	            <strong>« Parle de ChatGPT. » devient :</strong>
+	            <ul>
+	                <li><strong>Rôle :</strong> Tu es enseignant en informatique.</li>
+	                <li><strong>Contexte :</strong> Je prépare un exposé de master sur les chatbots.</li>
+	                <li><strong>Tâche :</strong> Explique comment fonctionne ChatGPT à un public non technique.</li>
+	                <li><strong>Format :</strong> Trois paragraphes, 150 mots environ.</li>
+	                <li><strong>Contrainte :</strong> Ton clair ; indique ce qui est à vérifier.</li>
+	            </ul>
+	        </div>
+	        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>« Résume cet article. »</strong><p>Précisez la longueur attendue, le public visé et les idées essentielles à conserver.</p></div>
+	            <div style="background: #f1f2f6; padding: 15px; border-radius: 8px;"><strong>« Explique ce code. »</strong><p>Précisez le langage de programmation, le niveau du public et le degré de détail attendu.</p></div>
+	        </div>
+	
+	        <!-- A RETENIR -->
+	        <h3 style="color: #c0392b; border-bottom: 2px solid #ee5253; padding-bottom: 5px; display: inline-block; margin-top: 30px; margin-bottom: 20px; font-size: 1.4em;">À retenir</h3>
+	        <div style="background: #203f63; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+	            <ul style="margin: 0; padding-left: 22px;">
+	                <li style="margin-bottom: 12px;">Un bon prompt = Rôle + Contexte + Tâche + Format + Contrainte.</li>
+	                <li style="margin-bottom: 12px;">Une bonne conversation : cadrer, explorer, planifier, produire, affiner et vérifier.</li>
+	                <li style="margin-bottom: 12px;">La grille aide à rédiger chaque message ; la démarche permet de les enchaîner.</li>
+	                <li>Toujours vérifier, adapter et assumer la responsabilité du résultat final.</li>
+	            </ul>
+	        </div>
+	
+	    </div>
+	    </p>
+	</section>
+	
+	<section id="section5" style="margin-top: 40px;">
+	    <h2>Section V : [À compléter avec le titre de la section 5]</h2>
+	    <p>
+	    <div class="cours-ia-container" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2c3e50; line-height: 1.8; max-width: 950px; margin: auto; padding: 20px;">
+	        <!-- Le contenu de la section 5 doit être ajouté ici -->
+	        <p><em>Contenu de la section 5 à insérer...</em></p>
+	    </div>
+	    </p>
+	</section>
         
     </article>
 
