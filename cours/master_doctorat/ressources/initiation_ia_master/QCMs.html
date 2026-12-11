@@ -636,7 +636,6 @@
         <button class="btn-section" onclick="loadSection(3)">Section III</button>
         <button class="btn-section" onclick="loadSection(4)">Section IV</button>
         <button class="btn-section" onclick="loadSection(5)">Section V</button>
-        <button class="btn-section" onclick="loadSection(6)">Section VI</button>
     </div>
 
     <!-- Frame des Questions -->
@@ -659,7 +658,7 @@
 
     <!-- NOUVEAU : Bouton de retour en bas de page pour casser la page morte -->
     <div class="back-home-zone">
-        <a href="initiation_ia.html" class="btn-back-home">
+        <a href="../../initiation_ia_master.html" class="btn-back-home">
             <span>🏠</span> Retour à la page du Cours principale
         </a>
     </div>
@@ -1098,287 +1097,411 @@
                 correct: [0, 1]
             }
         ],
-        4: [
+
+    4: [
             {
-                q: "Qu’est-ce qu’un biais en intelligence artificielle ?",
-                options: ["Une déformation ou une erreur systématique dans les résultats d’un modèle", "Une erreur volontaire ajoutée par les concepteurs", "Une mise à jour du modèle", "Une forme d’optimisation du code"],
-                correct: [0]
-            },
-            {
-                q: "Parmi les exemples suivants, lesquels illustrent un biais de données ?",
-                options: ["Une IA de reconnaissance faciale moins précise pour certains groupes ethniques", "Un modèle médical entraîné sur une population limitée géographiquement", "Un modèle transparent et bien documenté", "Un algorithme capable d’expliquer ses décisions"],
-                correct: [0, 1]
-            },
-            {
-                q: "Que signifie le terme “IA explicable” (XAI) ?",
-                options: ["Une IA dont les décisions peuvent être comprises et justifiées", "Une IA qui apprend sans données", "Une IA qui cache ses calculs", "Une IA qui imite le cerveau humain"],
-                correct: [0]
-            },
-            {
-                q: "Quels sont les principaux types de biais en IA ?",
-                options: ["Biais de données", "Biais de conception", "Biais de confirmation", "Biais d’apprentissage automatique"],
-                correct: [0, 1, 2]
-            },
-            {
-                q: "Pourquoi la transparence est-elle essentielle dans les systèmes d’IA ?",
-                options: ["Elle permet de comprendre et d’auditer les décisions de l’IA", "Elle renforce la confiance des utilisateurs", "Elle augmente automatiquement la vitesse du modèle", "Elle réduit les coûts de maintenance"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quels sont les niveaux de risque identifiés par l’Union Européenne pour les IA ?",
-                options: ["Risque inacceptable", "Risque élevé", "Risque limité", "Risque minime"],
-                correct: [0, 1, 2, 3]
-            },
-            {
-                q: "Quelle est la conséquence d’un biais algorithmique en santé ?",
-                options: ["Risque de diagnostic erroné", "Accélération automatique de la guérison", "Diminution du coût des soins", "Discrimination entre patients selon les données"],
-                correct: [0, 4]
-            },
-            {
-                q: "Qui peut être responsable en cas d’erreur grave commise par une IA ?",
-                options: ["Le concepteur de l’algorithme", "L’entreprise qui l’utilise", "L’utilisateur final", "Le système d’exploitation"],
-                correct: [0, 1, 2]
-            },
-            {
-                q: "Quelle mesure aide à limiter les biais d’entraînement ?",
-                options: ["Utiliser des données diversifiées et inclusives", "Réduire la taille du dataset", "Vérifier la représentativité des catégories", "Supprimer la supervision humaine"],
+                q: "Qu’est-ce qu’un « prompt » dans le contexte de l’intelligence artificielle ?",
+                options: [
+                    "L’instruction ou la question donnée à un modèle d’IA pour générer une réponse",
+                    "Un logiciel permettant de stocker des bases de données",
+                    "Une consigne dont la précision améliore directement la qualité de la réponse",
+                    "Un composant matériel de l’ordinateur"
+                ],
                 correct: [0, 2]
             },
             {
-                q: "Qu’est-ce qu’un risque inacceptable selon l’Union Européenne ?",
-                options: ["Une IA qui viole les droits fondamentaux", "Une IA utilisée pour recommander des films", "Un système de filtrage anti-spam", "Une IA de notation sociale par un État"],
-                correct: [0, 3]
+                q: "Qu’est-ce que l’ingénierie des requêtes (Prompt Engineering) ?",
+                options: [
+                    "L’art de concevoir des instructions claires et efficaces pour guider un modèle d’IA",
+                    "La programmation manuelle de tous les algorithmes du chatbot",
+                    "Une méthode permettant de réduire l’ambiguïté et de structurer sa propre réflexion",
+                    "La réparation physique des serveurs hébergeant l’IA"
+                ],
+                correct: [0, 2]
             },
             {
-                q: "Quels sont les impacts positifs de l’IA sur la société ?",
-                options: ["Amélioration du diagnostic médical", "Optimisation de la consommation d’énergie", "Augmentation des inégalités sociales", "Soutien à la recherche scientifique"],
-                correct: [0, 1, 3]
-            },
-            {
-                q: "Quels sont les risques sociétaux associés à l’IA ?",
-                options: ["Surveillance et perte de vie privée", "Manipulation de l’opinion publique", "Réduction automatique de la pauvreté", "Fracture numérique entre pays riches et pauvres"],
-                correct: [0, 1, 3]
-            },
-            {
-                q: "Quelle est la différence entre automatisation et augmentation par l’IA ?",
-                options: ["L’automatisation remplace des tâches humaines", "L’augmentation assiste et complète l’humain", "Les deux suppriment les emplois créatifs", "L’automatisation concerne uniquement les métiers du numérique"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quels domaines nécessitent une supervision humaine obligatoire pour l’IA ?",
-                options: ["Santé", "Justice", "Finance", "Jeux vidéo"],
+                q: "Pourquoi est-il important d’apprendre à formuler de bons prompts ?",
+                options: [
+                    "Parce que l’IA répond exactement à ce qu’on lui demande",
+                    "Parce que formuler un bon prompt oblige à penser et s’exprimer avec précision",
+                    "Parce que l’ingénierie des requêtes maximise la pertinence et la qualité des réponses",
+                    "Parce que l’IA devine automatiquement les intentions non formulées"
+                ],
                 correct: [0, 1, 2]
             },
             {
-                q: "Que cherche à garantir la transparence algorithmique ?",
-                options: ["Une compréhension des décisions prises par l’IA", "Une meilleure confiance du public", "Une réduction automatique des coûts", "L’élimination de tout biais"],
+                q: "Comment fonctionne fondamentalement un chatbot face à une requête ?",
+                options: [
+                    "Il prédit et génère le texte le plus probable",
+                    "Il comprend le sens profond des mots exactement comme un humain",
+                    "Il peut inventer des faits, des dates ou des références bibliographiques (hallucinations)",
+                    "Sa fiabilité augmente lorsqu’on lui fournit davantage de contexte et d’extraits"
+                ],
+                correct: [0, 2, 3]
+            },
+            {
+                q: "Quelles sont les caractéristiques d’un prompt vague tel que « Parle de l’intelligence artificielle. » ?",
+                options: [
+                    "Il génère une réponse générale, sans angle ni longueur définis",
+                    "L’IA choisit seule l’angle, la longueur et le niveau de la réponse",
+                    "Il garantit une analyse académique approfondie et ciblée",
+                    "Il fait partie des pratiques à éviter"
+                ],
+                correct: [0, 1, 3]
+            },
+            {
+                q: "Quelles sont les cinq composantes de la grille d’un bon prompt (Niveau 1) ?",
+                options: [
+                    "Rôle, Contexte, Tâche",
+                    "Format, Contrainte",
+                    "Budget, Matériel, Logiciel",
+                    "Introduction, Développement, Conclusion"
+                ],
                 correct: [0, 1]
             },
             {
-                q: "Quels biais peuvent être intégrés par les concepteurs eux-mêmes ?",
-                options: ["Biais de conception", "Biais de données", "Biais temporel", "Biais de confirmation"],
+                q: "À quoi servent respectivement les composantes « Rôle » et « Contexte » dans un prompt ?",
+                options: [
+                    "Le Rôle indique le rôle attendu de l’IA (ex. : « Tu es un chercheur en lettres »)",
+                    "Le Contexte situe la tâche (ex. : « Je prépare une recherche sur l’IA générative »)",
+                    "Le Rôle définit le nombre de mots exact de la réponse",
+                    "Le Contexte interdit l’usage de jargon technique"
+                ],
+                correct: [0, 1]
+            },
+            {
+                q: "Quels éléments correspondent aux principaux types de prompts présentés dans le cours ?",
+                options: [
+                    "Zero-shot : aucune indication ni exemple",
+                    "Few-shot : fournir un exemple de ce qu’on attend",
+                    "Role prompting : donner un rôle à l’IA",
+                    "Chain-of-thought : demander un raisonnement pas à pas"
+                ],
+                correct: [0, 1, 2, 3]
+            },
+            {
+                q: "En quoi consiste l’« Iterative prompting » ?",
+                options: [
+                    "Ajuster la requête après une première réponse",
+                    "Demander par exemple de reformuler la réponse précédente avec des mots plus simples",
+                    "Effacer la conversation dès la première erreur de l’IA",
+                    "Lancer la même requête simultanément sur quatre moteurs de recherche"
+                ],
+                correct: [0, 1]
+            },
+            {
+                q: "Quels sont les quatre grands avantages de l’ingénierie des requêtes ?",
+                options: [
+                    "Meilleures performances (résultats plus précis, pertinents et informatifs)",
+                    "Moins de biais et de contenus néfastes",
+                    "Contrôle et prévisibilité des réponses",
+                    "Meilleure expérience utilisateur"
+                ],
+                correct: [0, 1, 2, 3]
+            },
+            {
+                q: "Quel élément facultatif peut être ajouté aux cinq composantes pour améliorer encore un prompt ?",
+                options: [
+                    "Un exemple de sortie pour clarifier davantage le format et le style attendus",
+                    "Le mot de passe personnel de l’utilisateur",
+                    "Une liste d’articles confidentiels non publiés",
+                    "Une commande vocale obligatoire"
+                ],
                 correct: [0]
             },
             {
-                q: "Quels métiers risquent d’être fortement impactés par l’automatisation ?",
-                options: ["Chauffeurs routiers", "Caissiers", "Chercheurs en IA", "Artistes numériques"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quelles mesures peuvent aider à garantir une IA plus éthique ?",
-                options: ["L’adoption de cadres juridiques clairs", "La supervision humaine dans les décisions sensibles", "L’élimination de la transparence", "La diversification des données d’entraînement"],
+                q: "Quelle est la différence entre le Niveau 1 et le Niveau 2 de l’ingénierie des requêtes ?",
+                options: [
+                    "Le Niveau 1 consiste à rédiger une seule demande à l’aide de la grille à cinq composantes",
+                    "Le Niveau 2 consiste à mener l’entretien via une suite de demandes enchaînées",
+                    "Le Niveau 1 s’appuie sur la démarche en six temps",
+                    "Un bon enquêteur maîtrise à la fois la grille (Niveau 1) et la démarche (Niveau 2)"
+                ],
                 correct: [0, 1, 3]
             },
             {
-                q: "Quels sont les nouveaux métiers créés par l’essor de l’IA ?",
-                options: ["Data scientist", "Ingénieur en IA", "Éthicien numérique", "Standardiste téléphonique"],
+                q: "Pourquoi la grille seule ou la démarche seule ne suffisent-elles pas dans un travail de recherche ?",
+                options: [
+                    "La grille seule produit de bons messages un par un, mais suppose que l’on sait déjà ce que l’on veut",
+                    "La démarche seule donne de bons réflexes d’enchaînement, mais avec des demandes floues",
+                    "En combinant les deux, chaque temps de la démarche formule son message avec la grille",
+                    "Elles s’annulent mutuellement lorsqu’on les utilise dans la même conversation"
+                ],
                 correct: [0, 1, 2]
             },
             {
-                q: "Quelle approche permet de réduire la précarisation liée à l’automatisation ?",
-                options: ["Favoriser la formation continue et la reconversion", "Mettre en place des politiques sociales adaptées", "Supprimer les emplois manuels", "Déléguer toutes les décisions à des IA"],
+                q: "Quelles sont les six étapes chronologiques de la démarche conversationnelle ?",
+                options: [
+                    "Cadrer, Explorer, Planifier",
+                    "Produire, Affiner, Vérifier",
+                    "Copier, Coller, Imprimer",
+                    "Coder, Compiler, Déboguer"
+                ],
                 correct: [0, 1]
+            },
+            {
+                q: "Quels gestes permettent de réussir l’étape « Cadrer » lorsque l’on part d’idées en désordre ?",
+                options: [
+                    "Parler librement en dictant ses idées en vrac pour que l’IA les organise",
+                    "Laisser l’IA vous interroger en lui demandant de poser les questions utiles",
+                    "Montrer plutôt que décrire en fournissant une capture d’écran ou une page scannée",
+                    "Exiger immédiatement la rédaction complète du mémoire sans plan"
+                ],
+                correct: [0, 1, 2]
+            },
+            {
+                q: "Comment articuler correctement les étapes « Explorer » et « Planifier » avant de produire du texte ?",
+                options: [
+                    "Explorer consiste à demander plusieurs options ou problématiques avec leurs avantages et limites",
+                    "Planifier consiste à faire établir un plan, le relire, le corriger et demander à l’IA d’attendre votre accord",
+                    "Il faut accepter systématiquement la première idée proposée par l’IA",
+                    "Il faut rédiger l’intégralité du texte avant de choisir la problématique"
+                ],
+                correct: [0, 1]
+            },
+            {
+                q: "Quelle recommandation essentielle s’applique lors de l’étape « Produire » ?",
+                options: [
+                    "Produire partie par partie, et non toute la recherche d’un seul coup",
+                    "Remplir chaque composante de la grille (Rôle, Contexte, Tâche, Format, Contrainte)",
+                    "Interdire à l’IA de citer des références que vous n’avez pas fournies",
+                    "Laisser l’IA inventer la bibliographie manquante"
+                ],
+                correct: [0, 1, 2]
+            },
+            {
+                q: "Quel point de vigilance est souligné lors de l’étape « Affiner » ?",
+                options: [
+                    "L’IA a tendance à approuver ce qu’on lui montre",
+                    "Une suggestion de l’IA est une piste, pas un verdict : c’est l’utilisateur qui juge",
+                    "Il faut demander une critique exigeante (ex. : comme un directeur de mémoire) et itérer par petites touches",
+                    "Toute reformulation proposée par l’IA est automatiquement parfaite sur le plan scientifique"
+                ],
+                correct: [0, 1, 2]
+            },
+            {
+                q: "Quelles règles régissent l’étape « Vérifier » dans un travail universitaire ?",
+                options: [
+                    "Chercher toute référence dans une base fiable car une référence plausible peut être inventée",
+                    "Comparer les citations avec l’œuvre ou l’article original avant de citer",
+                    "Recouper les faits et les dates avec au moins deux sources fiables",
+                    "Respecter les normes académiques et signaler l’usage de l’IA"
+                ],
+                correct: [0, 1, 2, 3]
+            },
+            {
+                q: "Quelles pratiques sont explicitement classées dans la catégorie « À éviter » ?",
+                options: [
+                    "Les demandes vagues d’un seul mot ou d’une seule phrase",
+                    "L’utilisation d’informations et de références jamais vérifiées",
+                    "L’envoi de données personnelles ou de textes inédits confidentiels",
+                    "Le copier-coller sans reformuler (plagiat)"
+                ],
+                correct: [0, 1, 2, 3]
             }
         ],
         5: [
             {
-                q: "Quels objectifs peut-on atteindre avec un prompt bien conçu ?",
-                options: ["Réduire l’ambiguïté", "Obtenir des réponses plus précises et cohérentes", "Structurer la réflexion du modèle", "Modifier automatiquement les paramètres internes de l’IA"],
+                q: "Qu’est-ce que Claude ?",
+                options: [
+                    "Un assistant conversationnel fondé sur un grand modèle de langage (LLM)",
+                    "Un outil développé par l’entreprise Anthropic",
+                    "Un système qui traite et produit du texte à partir d’instructions en langage naturel (prompts)",
+                    "Un système d’exploitation pour ordinateurs portables"
+                ],
                 correct: [0, 1, 2]
             },
             {
-                q: "Quelles formes de prompts peut-on utiliser ?",
-                options: ["Question simple", "Instruction", "Texte à compléter ou transformer", "Exemple guidé"],
+                q: "Quelles sont les trois grandes capacités de Claude présentées dans le cours ?",
+                options: [
+                    "Dialoguer : formuler des questions, reformuler, résumer et expliquer des notions",
+                    "Analyser : joindre un document (PDF, texte, image) et en extraire l’essentiel",
+                    "Produire : rédiger des documents, des tableaux et de petites pages (artéfacts)",
+                    "Compiler des logiciels lourds hors connexion Internet"
+                ],
+                correct: [0, 1, 2]
+            },
+            {
+                q: "Quels éléments retrouve-t-on sur l’écran d’accueil de Claude ?",
+                options: [
+                    "L’indicateur du forfait (ex. : Forfait Free · Mettre à niveau)",
+                    "La zone de saisie pour décrire la tâche (le prompt)",
+                    "Le bouton « + » permettant de joindre un fichier ou une image",
+                    "Le sélecteur de modèle et d’effort (ex. : Sonnet 5.5 Moyen) ainsi que le bouton Envoyer et le micro"
+                ],
                 correct: [0, 1, 2, 3]
             },
             {
-                q: "Dans quel cas utilise-t-on un prompt “iterative prompting” ?",
-                options: ["Pour ajuster la requête après une première réponse", "Pour améliorer progressivement la qualité de la réponse", "Pour fournir uniquement des exemples sans instruction", "Pour demander une réponse aléatoire"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quels types d’activités peuvent bénéficier d’un prompt clair ?",
-                options: ["Résumé", "Analyse de texte", "Traduction", "Production écrite"],
+                q: "Quelles rubriques composent le menu latéral de Claude ?",
+                options: [
+                    "Créer (pour ouvrir une nouvelle conversation avec Ctrl+N) et Rechercher",
+                    "Projets (dossiers avec fichiers et consignes réutilisables)",
+                    "Artéfacts (documents et pages créés par Claude)",
+                    "Plug-ins (skills et connecteurs) et Conversations (historique)"
+                ],
                 correct: [0, 1, 2, 3]
             },
             {
-                q: "Quels sont les avantages principaux de l’ingénierie des requêtes ?",
-                options: ["Amélioration des performances du modèle", "Réduction des réponses biaisées", "Contrôle et prévisibilité accrus", "Expérience utilisateur améliorée"],
+                q: "Quels sont les cinq gestes recommandés pour bien démarrer une session sur Claude ?",
+                options: [
+                    "1. Ouvrir (Créer ou Ctrl+N) et 2. Régler (garder Sonnet 5.5 et l’effort Moyen)",
+                    "3. Écrire (Rôle, contexte, tâche, format, contrainte)",
+                    "4. Joindre un fichier via le bouton + (PDF, texte ou image)",
+                    "5. Itérer (ex. : « Donne 3 options »...)"
+                ],
                 correct: [0, 1, 2, 3]
             },
             {
-                q: "Quelles pratiques peuvent améliorer l’efficacité d’un prompt pour la génération de texte ?",
-                options: ["Préciser le genre et le style", "Donner des instructions claires et détaillées", "Fournir un exemple concret de sortie attendue", "Laisser le prompt vague pour plus de créativité"],
+                q: "Quelle remarque importante s’applique à l’utilisation de Claude (version Free, modèle Sonnet 5.5) ?",
+                options: [
+                    "Claude produit des réponses plausibles, mais non garanties exactes",
+                    "Toute information générée par Claude doit être vérifiée",
+                    "Les réponses de la version Free sont certifiées sans erreur factuelle",
+                    "Le modèle Sonnet 5.5 avec l’effort Moyen est le réglage par défaut conseillé"
+                ],
+                correct: [0, 1, 3]
+            },
+            {
+                q: "Comment fonctionnent les limites d’utilisation (« le réservoir ») de la version Free de Claude ?",
+                options: [
+                    "Une fenêtre de 5 heures démarre avec le premier message et le réservoir redevient plein 5 heures plus tard",
+                    "Une limite hebdomadaire se renouvelle à une date fixe chaque semaine, propre au compte",
+                    "Les offres Free et Pro utilisent toutes deux ces deux minuteurs sur un réservoir de base",
+                    "La version Free offre un usage illimité sans aucun minuteur"
+                ],
                 correct: [0, 1, 2]
             },
             {
-                q: "Dans quels cas l’ingénierie des requêtes est-elle utile pour la traduction ?",
-                options: ["Indiquer la langue source et cible", "Maintenir le style et le ton du texte original", "Fournir uniquement des instructions vagues", "Ignorer le contexte du texte"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quels avantages l’utilisateur obtient-il d’une bonne ingénierie des requêtes ?",
-                options: ["Interaction plus facile avec le modèle", "Réponses plus précises et cohérentes", "Moins de contenu inapproprié ou biaisé", "Accélération automatique du temps de calcul"],
+                q: "Comment Claude mesure-t-il la quantité de texte traitée ?",
+                options: [
+                    "En petits morceaux appelés « tokens » plutôt qu’en mots entiers",
+                    "Selon la règle pratique : 100 tokens correspondent environ à 60 mots anglais",
+                    "Un même texte écrit en arabe consomme environ le double de tokens qu’en anglais",
+                    "Un mot correspond toujours exactement à un seul token quelle que soit la langue"
+                ],
                 correct: [0, 1, 2]
             },
             {
-                q: "Quels types d’activités peuvent être améliorées par l’ingénierie des requêtes ?",
-                options: ["Résumé d’articles", "Analyse de texte", "Réécriture et clarification", "Production écrite structurée"],
+                q: "Qu’est-ce qui vide le réservoir de Claude le plus rapidement ?",
+                options: [
+                    "L’activation d’une réflexion plus profonde (effort élevé)",
+                    "L’utilisation d’un modèle plus puissant",
+                    "L’usage d’outils et de connecteurs ainsi qu’une conversation très longue",
+                    "Une question courte posée sur le modèle par défaut"
+                ],
+                correct: [0, 1, 2]
+            },
+            {
+                q: "Quels réflexes permettent d’économiser son réservoir sur Claude ?",
+                options: [
+                    "Planifier d’abord et regrouper plusieurs questions dans un seul message",
+                    "Utiliser un Project pour y ranger ses fichiers afin qu’ils comptent moins lors de leur réutilisation",
+                    "Rester sur Sonnet avec l’effort Moyen sauf besoin réel",
+                    "Ouvrir une nouvelle conversation pour chaque nouveau sujet (« Un sujet, un chat »)"
+                ],
                 correct: [0, 1, 2, 3]
             },
             {
-                q: "Quels types de prompts sont utilisés pour la génération et l’édition de code ?",
-                options: ["Complétion de code partiel", "Débogage", "Traduction entre langages de programmation", "Création automatique de documentation sans instructions"],
+                q: "Quelle différence fondamentale distingue un « prompt » d’un « skill » dans Claude ?",
+                options: [
+                    "Un prompt est une demande ponctuelle à retaper à chaque fois qui disparaît avec la conversation",
+                    "Un skill est une méthode enregistrée, réutilisable en un mot, que Claude charge quand elle est utile",
+                    "Le prompt est comparable à une consigne orale, tandis que le skill est une fiche de procédure",
+                    "Un skill ne peut être utilisé qu’une seule fois avant d’être supprimé"
+                ],
                 correct: [0, 1, 2]
             },
             {
-                q: "Dans la génération d’images, quelles indications peuvent améliorer le résultat ?",
-                options: ["Décrire les objets et le paysage en détail", "Indiquer le style artistique et l’émotion", "Fournir l’image de référence pour modification", "Laisser uniquement des mots-clés vagues"],
+                q: "Comment le cours différencie-t-il « Skill », « Connecteur » et « Plug-in » ?",
+                options: [
+                    "Skill (« la recette ») : des instructions écrites (ex. : comment résumer un article)",
+                    "Connecteur (« la porte ») : un accès aux applications (Drive, Gmail, Calendrier)",
+                    "Plug-in (« la boîte ») : un paquet regroupant skills et connecteurs, installable d’un coup",
+                    "Ces trois termes désignent strictement la même fonctionnalité"
+                ],
                 correct: [0, 1, 2]
             },
             {
-                q: "Quels types de questions peuvent être posées avec un prompt en système de questions-réponses ?",
-                options: ["Questions ouvertes", "Questions spécifiques", "QCM", "Questions hypothétiques ou d’opinion"],
+                q: "Quelles sont les trois façons d’obtenir un skill dans Claude ?",
+                options: [
+                    "Utiliser les skills déjà inclus (Word, Excel, PowerPoint, PDF) que Claude active automatiquement",
+                    "Importer un fichier .skill, .zip ou .md reçu d’une source de confiance",
+                    "Créer un skill avec Claude (de zéro ou depuis une conversation réussie) ou à la main",
+                    "Acheter obligatoirement une licence matérielle externe"
+                ],
+                correct: [0, 1, 2]
+            },
+            {
+                q: "Quels éléments composent la structure d’un fichier `SKILL.md` créé à la main ?",
+                options: [
+                    "Le nom (`name`) : court, en minuscules, avec des tirets (ex. : `resume-article`)",
+                    "La description (`description`) : indique à Claude quand utiliser le skill",
+                    "Les étapes (`# Étapes`) : la méthode détaillée point par point",
+                    "Le format et les règles (`# Format`, `# Règle`) : ce que Claude doit produire et ses limites"
+                ],
                 correct: [0, 1, 2, 3]
             },
             {
-                q: "Quelles sont les étapes de l’itération d’un prompt efficace ?",
-                options: ["Tester la première version de la requête", "Ajuster la consigne selon les résultats", "Fournir des exemples supplémentaires si nécessaire", "Supprimer complètement la consigne initiale"],
+                q: "Comment fonctionne la création guidée via « Plug-ins > Ajouter > Créer avec Claude » ?",
+                options: [
+                    "Elle ouvre un chat prérempli en anglais où l’utilisateur peut continuer en français",
+                    "L’utilisateur décrit la tâche répétitive et répond aux questions posées par Claude",
+                    "Il faut relire le skill proposé par Claude avant de l’enregistrer",
+                    "Claude enregistre le skill sans jamais poser de questions ni permettre de relecture"
+                ],
                 correct: [0, 1, 2]
             },
             {
-                q: "Quels avantages apporte l’ingénierie des requêtes aux modèles IA ?",
-                options: ["Réponses plus informatives et précises", "Réduction du risque de contenus inappropriés", "Réponses cohérentes et prévisibles", "Augmentation automatique de la vitesse du modèle"],
+                q: "Quelles sont les quatre étapes pour créer un skill à partir d’une conversation réussie ?",
+                options: [
+                    "1. Travailler : discuter normalement, corriger, ajuster et demander des variantes",
+                    "2. Valider : s’arrêter lorsque le résultat obtenu correspond exactement à ce que l’on veut",
+                    "3. Demander : faire transformer toute la conversation (avec les corrections) en fichier SKILL.md",
+                    "4. Ajouter : relire le skill généré puis l’ajouter via Plug-ins > Ajouter"
+                ],
+                correct: [0, 1, 2, 3]
+            },
+            {
+                q: "Que faut-il vérifier impérativement avant d’enregistrer un skill généré en fin de conversation ?",
+                options: [
+                    "Que le nom est court et que la description est claire",
+                    "Que les corrections apportées pendant l’échange figurent bien dans les règles",
+                    "Qu’aucune donnée personnelle n’est conservée dans le skill",
+                    "Que le fichier contient au moins 50 pages de code"
+                ],
                 correct: [0, 1, 2]
             },
             {
-                q: "Quels éléments d’un prompt contribuent à l’expérience utilisateur ?",
-                options: ["Clarté des instructions", "Précision dans le contexte et la tâche", "Indication du style et du format souhaités", "Utilisation de prompts très longs sans structure"],
+                q: "Quelle est la procédure correcte pour importer un skill existant dans Claude ?",
+                options: [
+                    "Aller dans Plug-ins > Ajouter > Importer un plug-in",
+                    "Déposer un fichier .skill, .zip ou .md contenant un fichier `SKILL.md` à la racine",
+                    "Cliquer sur le bouton Importer, puis tester le skill sur une petite demande",
+                    "Renommer le fichier en `.exe` avant de le glisser-déposer"
+                ],
                 correct: [0, 1, 2]
+            },
+            {
+                q: "Comment tester et améliorer efficacement un skill après sa création ?",
+                options: [
+                    "1. Tester le skill sur un petit exemple réel",
+                    "2. Comparer le résultat obtenu avec le résultat attendu",
+                    "3. Ajuster en demandant à Claude de corriger ou mettre à jour le skill",
+                    "4. Enregistrer la nouvelle version"
+                ],
+                correct: [0, 1, 2, 3]
+            },
+            {
+                q: "Quelles règles de bonnes pratiques et de sécurité s’appliquent aux skills ?",
+                options: [
+                    "Lire le fichier `SKILL.md` avant de l’importer et n’importer que depuis des sources de confiance",
+                    "Concevoir un skill pour une tâche précise plutôt qu’un skill fourre-tout",
+                    "Ne jamais y écrire de mots de passe ou de données personnelles",
+                    "Toujours relire le résultat produit et enregistrer chaque nouvelle version"
+                ],
+                correct: [0, 1, 2, 3]
             }
         ],
-        6: [
-            {
-                q: "Que signifie le terme \"prompt\" dans l’usage d’une IA comme ChatGPT ?",
-                options: ["L'instruction ou question donnée à l'IA", "Un élément essentiel pour guider la réponse", "Un type de modèle d’intelligence artificielle", "Un filtre automatique de sécurité"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quels éléments améliorent la qualité d’un prompt pour ChatGPT ?",
-                options: ["Donner un rôle clair à l’IA", "Fournir un contexte précis", "Indiquer un format de réponse attendu", "Laisser l’IA deviner la tâche toute seule"],
-                correct: [0, 1, 2]
-            },
-            {
-                q: "Quelles sont les caractéristiques d’un bon modèle de traduction comme DeepL ?",
-                options: ["Capacité à comprendre le contexte global", "Production de phrases idiomatiques et naturelles", "Traduction strictement mot à mot", "Traduction sans tenir compte du style"],
-                correct: [0, 1]
-            },
-            {
-                q: "À quoi sert un outil de reformulation comme QuillBot ?",
-                options: ["Améliorer la clarté d’un texte", "Modifier la structure des phrases tout en gardant le sens", "Traduire un texte d’une langue à une autre", "Générer des images réalistes"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quels types de tâches peuvent être effectuées par ChatGPT ?",
-                options: ["Résumer un texte", "Générer du code", "Répondre à des questions complexes", "Exécuter directement des programmes sur l’ordinateur"],
-                correct: [0, 1, 2]
-            },
-            {
-                q: "Pourquoi définir un rôle (“You are…”) dans un prompt ?",
-                options: ["Pour orienter le ton et le style de la réponse", "Pour améliorer la précision de l’IA", "Pour limiter la longueur des réponses", "Pour empêcher l’IA de générer des exemples"],
-                correct: [0, 1]
-            },
-            {
-                q: "Qu’est-ce qui distingue un modèle de langage performant ?",
-                options: ["Comprendre le contexte large", "Fournir des réponses cohérentes", "Répondre uniquement par des mots isolés", "Ne jamais réviser sa réponse"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quels sont les avantages d’un traducteur basé sur les Transformers comme DeepL ?",
-                options: ["Meilleure compréhension du contexte", "Adaptation au ton du texte", "Traduction rigide sans nuance", "Ignorer les expressions idiomatiques"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quels bénéfices un outil de reformulation peut-il offrir ?",
-                options: ["Améliorer la lisibilité du texte", "Corriger certaines erreurs grammaticales", "Proposer plusieurs styles d’écriture", "Traduire automatiquement en plusieurs langues"],
-                correct: [0, 1, 2]
-            },
-            {
-                q: "Quelles sont les caractéristiques d’un prompt “bien structuré” ?",
-                options: ["Un rôle défini", "Un contexte clair", "Une tâche précise", "Un format attendu"],
-                correct: [0, 1, 2, 3]
-            },
-            {
-                q: "Pourquoi l’ingénierie des requêtes est-elle importante ?",
-                options: ["Pour obtenir des réponses plus pertinentes", "Pour réduire l’ambiguïté", "Pour contrôler le style de la réponse", "Pour empêcher l’IA de répondre trop rapidement"],
-                correct: [0, 1, 2]
-            },
-            {
-                q: "Quelles sont les fonctions courantes offertes par ChatGPT ?",
-                options: ["Explications de concepts", "Génération de texte", "Analyse de texte", "Évaluation automatique de traductions humaines"],
-                correct: [0, 1, 2]
-            },
-            {
-                q: "Quels critères permettent d’évaluer la qualité d’une traduction ?",
-                options: ["La fluidité", "La fidélité au sens", "L’adaptation culturelle", "La vitesse d’exécution uniquement"],
-                correct: [0, 1, 2]
-            },
-            {
-                q: "Quels avantages apporte un outil comme QuillBot pour l’écriture académique ?",
-                options: ["Améliorer le style", "Éviter la répétition excessive", "Faciliter la reformulation d’idées", "Traduire automatiquement les citations"],
-                correct: [0, 1, 2]
-            },
-            {
-                q: "Quelles sont les limites possibles d’un modèle comme ChatGPT ?",
-                options: ["Il peut manquer de précision factuelle", "Il peut interpréter un prompt ambigu de manière incorrecte", "Il ne peut jamais se tromper", "Il fait de la lecture de pensées humaines"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quels sont les avantages des modèles GPT ?",
-                options: ["Adaptabilité à de nombreuses tâches", "Compréhension contextuelle avancée", "Production de traduction uniquement", "Limitation à des réponses courtes"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quelles tâches un traducteur moderne comme DeepL accomplit-il bien ?",
-                options: ["Traduire avec nuance", "Comprendre des phrases longues et complexes", "Générer du code informatique", "Réécrire un texte en gardant la même langue"],
-                correct: [0, 1]
-            },
-            {
-                q: "Pourquoi la reformulation automatique est-elle utile ?",
-                options: ["Pour éviter le plagiat involontaire", "Pour diversifier le style d’écriture", "Pour traduire automatiquement en plusieurs langues", "Pour corriger uniquement les fautes d’orthographe"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quels éléments ChatGPT utilise-t-il pour produire une réponse cohérente ?",
-                options: ["Le contexte du prompt", "Les connaissances apprises lors de l’entraînement", "Les préférences personnelles de l’utilisateur", "Des informations en temps réel provenant d’Internet"],
-                correct: [0, 1]
-            },
-            {
-                q: "Quels outils facilitent la rédaction grâce à l’IA ?",
-                options: ["ChatGPT pour générer et expliquer des idées", "DeepL pour traduire avec précision", "QuillBot pour reformuler et clarifier", "Un tableur pour effectuer des calculs"],
-                correct: [0, 1, 2]
-            }
-        ]
     };
 
     let currentSection = 1;
